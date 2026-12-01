@@ -1,0 +1,5 @@
+[options]
+addons_path = /mnt/extra-addons
+admin_passwd = change me
+proxy_mode = True
+list_db = True
