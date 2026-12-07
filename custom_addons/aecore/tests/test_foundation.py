@@ -1,0 +1,46 @@
+from psycopg2 import IntegrityError
+
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import mute_logger
+
+
+@tagged("post_install", "-at_install")
+class TestFoundation(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        users = cls.env["res.users"].with_context(no_reset_password=True)
+        cls.direktur = users.create({"name": "Dir", "login": "dir@test", "aecore_role": "direktur"})
+        cls.marketing = users.create({"name": "Mkt", "login": "mkt@test", "aecore_role": "marketing"})
+
+    def test_br_fnd_2_role_sets_groups(self):
+        self.assertTrue(self.marketing.has_group("aecore.group_marketing"))
+        self.assertFalse(self.marketing.has_group("aecore.group_direktur"))
+        self.marketing.aecore_role = "gudang"  # changing role removes the old rights
+        self.assertTrue(self.marketing.has_group("stock.group_stock_user"))
+        self.assertFalse(self.marketing.has_group("aecore.group_marketing"))
+
+    def test_direktur_cannot_demote_self(self):
+        with self.assertRaises(UserError):
+            self.direktur.with_user(self.direktur).write({"aecore_role": "marketing"})
+
+    def test_ac_fnd_4_marketing_cannot_change_roles(self):
+        with self.assertRaises(AccessError):
+            self.direktur.with_user(self.marketing).write({"aecore_role": "teknik"})
+
+    def test_ac_fnd_5_item_code_unique(self):
+        self.env["product.product"].create({"name": "A", "default_code": "X-1"})
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError):  # Odoo's assertRaises takes no tuple
+            self.env["product.product"].create({"name": "B", "default_code": "X-1"})
+
+    def test_ac_fnd_6_price_change_logged(self):
+        item = self.env["product.template"].create({"name": "C", "list_price": 100})
+        # Odoo writes tracking at commit time, and skips records created in the same pending commit
+        self.env.flush_all()
+        self.env.cr.precommit.run()
+        item.list_price = 150
+        self.env.flush_all()
+        self.env.cr.precommit.run()
+        change = item.message_ids.tracking_value_ids.filtered(lambda v: v.field_id.name == "list_price")
+        self.assertEqual((change.old_value_float, change.new_value_float), (100, 150))

@@ -19,7 +19,7 @@ services:
     volumes:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo
-      - ./addons:/mnt/extra-addons
+      - ./custom_addons:/mnt/extra-addons
     command: ["--dev=xml"]
 
 volumes:
