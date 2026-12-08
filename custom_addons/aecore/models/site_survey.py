@@ -28,7 +28,7 @@ class SiteSurvey(models.Model):
     def create(self, vals_list):
         surveys = super().create(vals_list)  # after super(): the lead may come from context defaults
         for survey in surveys:
-            if survey.lead_id.stage_key != "qualified":  # BR-CRM-3 (old app checked this only in the UI action)
+            if not survey.lead_id.active or survey.lead_id.stage_key != "qualified":  # BR-CRM-3; lost leads are archived
                 raise UserError(self.env._("A survey can only be scheduled for a qualified lead."))
             survey.lead_id._aecore_move("qualified", "survey_scheduled")  # BR-CRM-3
             survey.activity_schedule("mail.mail_activity_data_todo", date_deadline=survey.schedule_date,

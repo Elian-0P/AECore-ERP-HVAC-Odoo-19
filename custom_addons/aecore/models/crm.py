@@ -68,6 +68,9 @@ class CrmLead(models.Model):
             raise UserError(self.env._("Choose a reason."))  # BR-CRM-2
         if any(lead.stage_id.is_won for lead in self):
             raise UserError(self.env._("A won lead cannot be marked lost."))
+        reason = self.env["crm.lost.reason"].browse(additional_values["lost_reason_id"])
+        if reason.with_context(lang="en_US").name == "Disqualified" and any(l.stage_key != "new" for l in self):
+            raise UserError(self.env._("Only a new lead can be disqualified."))  # BR-CRM-2
         return super().action_set_lost(**additional_values)
 
     def _aecore_move(self, from_key, to_key):

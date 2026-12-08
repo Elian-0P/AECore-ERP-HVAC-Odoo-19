@@ -49,6 +49,21 @@ class TestCrm(TransactionCase):
         lead.action_set_lost(lost_reason_id=reason.id)
         self.assertFalse(lead.active)
 
+    def test_br_crm_2_disqualify_only_new(self):
+        reason = self.env["crm.lost.reason"].with_context(lang="en_US").search([("name", "=", "Disqualified")])
+        lead = self.lead("qualified")
+        with self.assertRaises(UserError):
+            lead.action_set_lost(lost_reason_id=reason.id)
+        other = self.env["crm.lost.reason"].create({"name": "Too expensive"})
+        lead.action_set_lost(lost_reason_id=other.id)  # other reasons still work after New
+        self.assertFalse(lead.active)
+
+    def test_lost_lead_cannot_get_survey(self):
+        lead = self.lead("qualified")
+        lead.action_set_lost(lost_reason_id=self.env["crm.lost.reason"].create({"name": "Budget"}).id)
+        with self.assertRaises(UserError):
+            self.survey(lead)
+
     def test_br_crm_3_survey_flow(self):
         lead = self.lead("qualified")
         survey = self.survey(lead)

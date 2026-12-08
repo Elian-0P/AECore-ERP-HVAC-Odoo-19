@@ -6,9 +6,10 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <field name="stage_key" invisible="1"/>
+                <field name="active" invisible="1"/>
                 <button name="%(aecore.action_schedule_survey)d" type="action" string="Schedule survey"
                         class="btn-primary" groups="aecore.group_marketing"
-                        invisible="stage_key != 'qualified'" context="{'default_lead_id': id}"/>
+                        invisible="stage_key != 'qualified' or not active" context="{'default_lead_id': id}"/>
             </xpath>
             <xpath expr="//group[@name='opportunity_partner']/field[@name='lost_reason_id']" position="before">
                 <field name="contact_date"/>
