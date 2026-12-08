@@ -1,0 +1,105 @@
+<odoo>
+    <record id="site_survey_view_list" model="ir.ui.view">
+        <field name="name">aecore.site.survey.list</field>
+        <field name="model">aecore.site.survey</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'">
+                <field name="schedule_date"/>
+                <field name="partner_id"/>
+                <field name="lead_id"/>
+                <field name="technician_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="site_survey_view_form" model="ir.ui.view">
+        <field name="name">aecore.site.survey.form</field>
+        <field name="model">aecore.site.survey</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="lead_id" readonly="id"/>
+                            <field name="partner_id"/>
+                            <field name="street"/>
+                        </group>
+                        <group>
+                            <field name="technician_id" options="{'no_create': True}"/>
+                            <field name="schedule_date"/>
+                        </group>
+                    </group>
+                    <!-- shown once saved: scheduling first, the technician fills this in later -->
+                    <field name="result" placeholder="Survey result..." invisible="not id"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- phone view for technicians (tutorial Part C) -->
+    <record id="site_survey_view_kanban" model="ir.ui.view">
+        <field name="name">aecore.site.survey.kanban</field>
+        <field name="model">aecore.site.survey</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <field name="partner_id" class="fw-bold fs-5"/>
+                        <field name="lead_id"/>
+                        <field name="street"/>
+                        <footer>
+                            <field name="schedule_date"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="site_survey_view_search" model="ir.ui.view">
+        <field name="name">aecore.site.survey.search</field>
+        <field name="model">aecore.site.survey</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_site_survey" model="ir.actions.act_window">
+        <field name="name">Surveys</field>
+        <field name="res_model">aecore.site.survey</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <record id="action_my_surveys" model="ir.actions.act_window">
+        <field name="name">My Surveys</field>
+        <field name="res_model">aecore.site.survey</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('technician_id', '=', uid)]</field>
+    </record>
+
+    <!-- opened by the "Schedule survey" button on the lead, as a popup -->
+    <record id="action_schedule_survey" model="ir.actions.act_window">
+        <field name="name">Schedule survey</field>
+        <field name="res_model">aecore.site.survey</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_survey_root" name="Surveys" web_icon="crm,static/description/icon.png"
+              groups="aecore.group_teknik,aecore.group_marketing" sequence="20"/>
+    <menuitem id="menu_my_surveys" parent="menu_survey_root" action="action_my_surveys"
+              groups="aecore.group_teknik" sequence="1"/>
+    <menuitem id="menu_all_surveys" parent="menu_survey_root" action="action_site_survey"
+              groups="aecore.group_marketing" sequence="2"/>
+</odoo>

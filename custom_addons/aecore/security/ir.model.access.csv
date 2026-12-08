@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_survey_marketing,survey marketing,model_aecore_site_survey,aecore.group_marketing,1,1,1,1
+access_survey_teknik,survey teknik,model_aecore_site_survey,aecore.group_teknik,1,1,0,0
+access_lead_teknik,lead teknik,crm.model_crm_lead,aecore.group_teknik,1,0,0,0
+access_crm_stage_teknik,crm stage teknik,crm.model_crm_stage,aecore.group_teknik,1,0,0,0

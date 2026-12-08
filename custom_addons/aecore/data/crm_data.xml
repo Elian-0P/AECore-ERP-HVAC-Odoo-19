@@ -1,0 +1,4 @@
+<odoo>
+    <!-- lead stages + "Tidak layak" lost reason; runs on every install and upgrade -->
+    <function model="crm.stage" name="_aecore_setup"/>
+</odoo>
