@@ -57,6 +57,8 @@ class CrmLead(models.Model):
     def write(self, vals):
         if "stage_id" in vals:  # BR-CRM-2 / AC-CRM-3: also blocks kanban drag-and-drop that skips steps
             new_stage = self.env["crm.stage"].browse(vals["stage_id"])
+            if new_stage.is_won and not self.env.context.get("aecore_win"):  # BR-SAL-7
+                raise UserError(self.env._('A lead is won only through "Win (SPK)" on its quotation.'))
             for lead in self:
                 if not can_move(LEAD_NEXT, lead.stage_key, new_stage.aecore_key):
                     raise UserError(self.env._("Lead cannot move from %(old)s to %(new)s.",

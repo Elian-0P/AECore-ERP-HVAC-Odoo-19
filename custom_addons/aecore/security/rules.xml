@@ -12,4 +12,26 @@
         <field name="groups" eval="[(4, ref('aecore.group_teknik'))]"/>
         <field name="domain_force">[('survey_ids.technician_id', '=', user.id)]</field>
     </record>
+
+    <!-- AC-SAL-8: only direktur and marketing see quotations. Odoo gives stock, project and invoicing users read
+         access to sale orders, and group rules are ORed, so this must be a global rule (no groups = ANDed). -->
+    <record id="rule_sale_order_roles" model="ir.rule">
+        <field name="name">Quotations: hidden from gudang, teknik, keuangan</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role in ('gudang', 'teknik', 'keuangan') else [(1, '=', 1)]</field>
+    </record>
+    <record id="rule_sale_order_line_roles" model="ir.rule">
+        <field name="name">Quotation lines: hidden from gudang, teknik, keuangan</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role in ('gudang', 'teknik', 'keuangan') else [(1, '=', 1)]</field>
+    </record>
+
+    <!-- AC-PRJ-1: marketing sees every project. Win sets projects to "followers only" (for teknik), and
+         Odoo's project rule would then hide them from marketing too. Group rules are ORed, so this adds access. -->
+    <record id="rule_project_marketing" model="ir.rule">
+        <field name="name">Projects: marketing sees all</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="groups" eval="[(4, ref('aecore.group_marketing'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>

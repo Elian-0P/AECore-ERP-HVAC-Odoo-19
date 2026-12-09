@@ -26,3 +26,6 @@ def overdue_days(start, end, target_days):
     if not start or not target_days:
         return 0
     return max(0, (end - start).days + 1 - target_days)
+
+SERVICE_TYPES = [("installation", "Installation"), ("maintenance", "Maintenance"), ("repair", "Repair"),
+                 ("procurement", "Procurement"), ("other", "Other")]

@@ -1,0 +1,28 @@
+<odoo>
+    <record id="win_wizard_view_form" model="ir.ui.view">
+        <field name="name">aecore.win.wizard.form</field>
+        <field name="model">aecore.win.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Win (SPK)">
+                <p>Saving the SPK creates a new project with the material plan from this quotation.</p>
+                <group>
+                    <field name="order_id" readonly="1"/>
+                    <field name="spk_number"/>
+                    <field name="target_days"/>
+                    <field name="service_type"/>
+                </group>
+                <footer>
+                    <button name="action_win" type="object" string="Save SPK and create project" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_win_wizard" model="ir.actions.act_window">
+        <field name="name">Win (SPK)</field>
+        <field name="res_model">aecore.win.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

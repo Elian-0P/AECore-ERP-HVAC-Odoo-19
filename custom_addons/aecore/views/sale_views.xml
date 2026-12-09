@@ -1,0 +1,67 @@
+<odoo>
+    <record id="sale_order_view_form_aecore" model="ir.ui.view">
+        <field name="name">sale.order.form.aecore</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="is_latest" invisible="1"/>
+                <button name="action_submit_approval" type="object" string="Submit for approval" class="btn-primary"
+                        invisible="state not in ('draft', 'sent') or approval_state != 'none' or not is_latest"/>
+                <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                        groups="aecore.group_direktur" invisible="approval_state != 'pending' or not is_latest"/>
+                <button name="action_send_back" type="object" string="Send back to draft"
+                        groups="aecore.group_direktur" invisible="approval_state != 'pending' or not is_latest"/>
+                <button name="action_quotation_sent" type="object" string="Mark as sent"
+                        invisible="state != 'draft' or approval_state != 'approved' or not is_latest"/>
+                <button name="%(aecore.action_win_wizard)d" type="action" string="Win (SPK)" class="btn-primary"
+                        invisible="approval_state != 'approved' or state not in ('draft', 'sent') or not is_latest"
+                        context="{'default_order_id': id}"/>
+                <button name="action_new_version" type="object" string="New version"
+                        invisible="state not in ('draft', 'sent') or approval_state == 'none' or not is_latest"/>
+            </xpath>
+            <!-- BR-SAL-7: confirming happens only through Win (SPK); the Python gate blocks these anyway -->
+            <xpath expr="//button[@id='action_confirm']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][not(@id)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@id='quotation_send_primary']" position="attributes">
+                <attribute name="invisible">state != 'draft' or approval_state != 'approved' or not is_latest</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="is_latest">
+                    This is an old version and can only be viewed.
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="after">
+                <field name="version"/>
+                <field name="approval_state" widget="badge"
+                       decoration-warning="approval_state == 'pending'" decoration-success="approval_state == 'approved'"/>
+                <field name="approved_by" invisible="not approved_by"/>
+                <field name="approved_at" invisible="not approved_at"/>
+                <field name="spk_number" invisible="not spk_number"/>
+                <field name="lost_reason" invisible="state not in ('draft', 'sent', 'cancel')"
+                       readonly="state == 'cancel'" placeholder="Required before cancelling (lost)"/>
+            </xpath>
+            <!-- BR-SAL-4: lines change only on the latest, unsubmitted version -->
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="readonly">state == 'cancel' or locked or approval_state != 'none' or not is_latest</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_view_list_aecore" model="ir.ui.view">
+        <field name="name">sale.order.list.aecore</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="version" string="v"/>
+                <field name="approval_state" widget="badge" optional="show"
+                       decoration-warning="approval_state == 'pending'" decoration-success="approval_state == 'approved'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

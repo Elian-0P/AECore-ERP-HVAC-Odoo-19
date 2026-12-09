@@ -1,0 +1,18 @@
+<odoo>
+    <!-- BR-SAL-3: UBP/Q/2026/0001, restarting at 0001 each year (the old app never reset).
+         sale.seq_sale_order is noupdate, so a <record> here would be skipped on upgrade: write it instead. -->
+    <function model="ir.sequence" name="write">
+        <value eval="[ref('sale.seq_sale_order')]"/>
+        <value eval="{'prefix': 'UBP/Q/%(range_year)s/', 'padding': 4, 'use_date_range': True}"/>
+    </function>
+
+    <!-- Every quotation gets this line; confirming the order makes sale_project create the project from it. -->
+    <record id="product_hvac_job" model="product.template">
+        <field name="name">Pekerjaan HVAC (jasa)</field>
+        <field name="type">service</field>
+        <field name="service_tracking">project_only</field>
+        <field name="invoice_policy">order</field>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+</odoo>

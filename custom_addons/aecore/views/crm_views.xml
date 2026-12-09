@@ -11,6 +11,13 @@
                         class="btn-primary" groups="aecore.group_marketing"
                         invisible="stage_key != 'qualified' or not active" context="{'default_lead_id': id}"/>
             </xpath>
+            <!-- BR-CRM-4: a quotation only after the survey -->
+            <xpath expr="//button[@name='action_sale_quotations_new']" position="attributes">
+                <attribute name="invisible">type == 'lead' or not active or stage_key not in ('surveyed', 'quoted', 'negotiation')</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_set_won_rainbowman']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <xpath expr="//group[@name='opportunity_partner']/field[@name='lost_reason_id']" position="before">
                 <field name="contact_date"/>
             </xpath>

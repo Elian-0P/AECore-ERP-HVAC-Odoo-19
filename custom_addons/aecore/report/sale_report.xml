@@ -1,0 +1,18 @@
+<odoo>
+    <!-- AC-SAL-7 / AS_BUILT §6.6: number with version, the lead's need, and who approved.
+         "Harga belum termasuk PPN." comes from the default terms set up in Phase 0. -->
+    <template id="report_saleorder_document_aecore" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//span[@t-field='doc.name']" position="after">
+            <span> v<t t-out="doc.version"/></span>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="after">
+            <p t-if="doc.opportunity_id">Kebutuhan: <span t-field="doc.opportunity_id.name"/></p>
+        </xpath>
+        <xpath expr="//span[@t-field='doc.note']" position="after">
+            <p t-if="doc.approved_by">
+                Disetujui oleh <span t-field="doc.approved_by.name"/> pada
+                <span t-field="doc.approved_at" t-options='{"widget": "date"}'/>.
+            </p>
+        </xpath>
+    </template>
+</odoo>
