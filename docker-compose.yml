@@ -16,6 +16,7 @@ services:
       HOST: db
       USER: odoo
       PASSWORD: ${DB_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}  # only scripts/seed.py reads it
     volumes:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo
