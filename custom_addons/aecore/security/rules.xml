@@ -71,4 +71,28 @@
         <field name="groups" eval="[(4, ref('aecore.group_teknik'))]"/>
         <field name="domain_force">[('project_id.member_ids', 'in', [user.id])]</field>
     </record>
+
+    <!-- §4.6: deliveries (materials) are hidden from keuangan; Odoo's billing group would let them edit them -->
+    <record id="rule_picking_keuangan" model="ir.rule">
+        <field name="name">Deliveries: hidden from keuangan</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role == 'keuangan' else [(1, '=', 1)]</field>
+    </record>
+    <!-- §4.6: marketing reads deliveries but does not change them (Odoo's salesman group can).
+         Global and without read, so it only limits write/create/delete. -->
+    <record id="rule_picking_marketing" model="ir.rule">
+        <field name="name">Deliveries: read-only for marketing</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="perm_read" eval="False"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role == 'marketing' else [(1, '=', 1)]</field>
+    </record>
+
+    <!-- marketing: the same limit for the delivery lines. Not for keuangan: posting an invoice writes the value
+         of returned goods on them as the posting user (Odoo stock_account). -->
+    <record id="rule_move_marketing" model="ir.rule">
+        <field name="name">Delivery lines: read-only for marketing</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="perm_read" eval="False"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role == 'marketing' else [(1, '=', 1)]</field>
+    </record>
 </odoo>
