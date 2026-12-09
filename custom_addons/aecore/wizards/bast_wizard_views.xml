@@ -1,0 +1,27 @@
+<odoo>
+    <record id="bast_wizard_view_form" model="ir.ui.view">
+        <field name="name">aecore.bast.wizard.form</field>
+        <field name="model">aecore.bast.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record BAST">
+                <group>
+                    <field name="project_id"/>
+                    <field name="number"/>
+                    <field name="signed_date"/>
+                    <field name="scan"/>
+                </group>
+                <footer>
+                    <button name="action_record" type="object" string="Save BAST" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bast_wizard" model="ir.actions.act_window">
+        <field name="name">Record BAST</field>
+        <field name="res_model">aecore.bast.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

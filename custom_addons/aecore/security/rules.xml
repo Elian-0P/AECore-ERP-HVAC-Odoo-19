@@ -34,4 +34,41 @@
         <field name="groups" eval="[(4, ref('aecore.group_marketing'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
+
+    <!-- AC-PRJ-1: Win makes projects "followers only" (members follow them). Odoo's rule then hides them from
+         everyone else, so these group rules add the roles that see more (group rules are ORed). -->
+    <record id="rule_project_gudang" model="ir.rule">
+        <field name="name">Projects: gudang sees all</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="groups" eval="[(4, ref('aecore.group_gudang'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <!-- AC-PRJ-8: keuangan sees a project from BAST on -->
+    <record id="rule_project_keuangan" model="ir.rule">
+        <field name="name">Projects: keuangan from BAST on</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="groups" eval="[(4, ref('aecore.group_keuangan'))]"/>
+        <field name="domain_force">[('stage_id.aecore_key', 'in', ['bast_signed', 'invoiced', 'closed'])]</field>
+    </record>
+    <!-- progress reports: marketing reads all; teknik follows Odoo's rule (followers only = project members) -->
+    <record id="rule_update_marketing" model="ir.rule">
+        <field name="name">Progress reports: marketing sees all</field>
+        <field name="model_id" ref="project.model_project_update"/>
+        <field name="groups" eval="[(4, ref('aecore.group_marketing'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <!-- AC-PRJ-8: never for keuangan and gudang. Global (ANDed): a to-do on a project makes its user a follower,
+         and Odoo's rule would then show them the reports. -->
+    <record id="rule_update_roles" model="ir.rule">
+        <field name="name">Progress reports: hidden from gudang, keuangan</field>
+        <field name="model_id" ref="project.model_project_update"/>
+        <field name="domain_force">[(0, '=', 1)] if user.aecore_role in ('gudang', 'keuangan') else [(1, '=', 1)]</field>
+    </record>
+    <!-- BR-PRJ-7: teknik sees and logs complaints only on their own projects -->
+    <record id="rule_complaint_teknik" model="ir.rule">
+        <field name="name">Complaints: technician, own projects</field>
+        <field name="model_id" ref="model_aecore_complaint"/>
+        <field name="groups" eval="[(4, ref('aecore.group_teknik'))]"/>
+        <field name="domain_force">[('project_id.member_ids', 'in', [user.id])]</field>
+    </record>
 </odoo>

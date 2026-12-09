@@ -1,0 +1,240 @@
+<odoo>
+    <!-- AECore's own project screens. Odoo's project app is built around tasks; AECore projects have none. -->
+    <!-- US-PRJ-4 / AC-PRJ-4: one-handed report from the phone: photo, progress, note, one button -->
+    <record id="project_update_view_form_quick" model="ir.ui.view">
+        <field name="name">project.update.form.quick</field>
+        <field name="model">project.update</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Progress report">
+                <group>
+                    <field name="project_id" invisible="1"/>
+                    <field name="photo" widget="image"/>
+                    <field name="progress"/>
+                    <field name="description" string="Note"/>
+                </group>
+                <footer>
+                    <button string="Send report" special="save" class="btn-primary w-100"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_quick_update" model="ir.actions.act_window">
+        <field name="name">Report progress</field>
+        <field name="res_model">project.update</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="project_update_view_form_quick"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="complaint_view_form" model="ir.ui.view">
+        <field name="name">aecore.complaint.form</field>
+        <field name="model">aecore.complaint</field>
+        <field name="arch" type="xml">
+            <form string="Complaint">
+                <group>
+                    <field name="project_id" readonly="1"/>
+                    <field name="source"/>
+                    <field name="cause"/>
+                    <field name="description"/>
+                </group>
+                <footer>
+                    <button string="Log complaint" special="save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complaint_new" model="ir.actions.act_window">
+        <field name="name">Log complaint</field>
+        <field name="res_model">aecore.complaint</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="project_view_list_aecore" model="ir.ui.view">
+        <field name="name">project.project.list.aecore</field>
+        <field name="model">project.project</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="is_overdue">
+                <field name="spk_number" string="SPK"/>
+                <field name="partner_id" string="Client"/>
+                <field name="stage_id" widget="badge"/>
+                <field name="actual_days"/>
+                <field name="target_days"/>
+                <field name="overdue_days" string="Overdue (days)" invisible="not is_overdue"
+                       widget="badge" decoration-danger="1"/>
+                <field name="is_overdue" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- phone first (Part C): on small screens Odoo opens the kanban when the action has one -->
+    <record id="project_view_kanban_aecore" model="ir.ui.view">
+        <field name="name">project.project.kanban.aecore</field>
+        <field name="model">project.project</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban create="0">
+                <field name="is_overdue"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="spk_number" class="fw-bold fs-5"/>
+                        <field name="partner_id"/>
+                        <div class="d-flex justify-content-between">
+                            <field name="stage_id"/>
+                            <span t-if="record.is_overdue.raw_value" class="badge text-bg-danger">
+                                Overdue <field name="overdue_days"/> d
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="project_view_search_aecore" model="ir.ui.view">
+        <field name="name">project.project.search.aecore</field>
+        <field name="model">project.project</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="spk_number"/>
+                <field name="partner_id"/>
+                <filter name="mine" string="My projects" domain="[('member_ids', 'in', [uid])]"/>
+                <separator/>  <!-- filters in one group are ORed: "mine" must AND with "Not closed" -->
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="to_invoice" string="Ready to invoice" domain="[('stage_id.aecore_key', '=', 'bast_signed')]"/>
+                <filter name="open" string="Not closed" domain="[('stage_id.aecore_key', '!=', 'closed')]"/>
+                <separator/>
+                <filter name="active" string="Active"
+                        domain="[('stage_id.aecore_key', 'not in', ['bast_signed', 'invoiced', 'closed'])]"/>
+                <filter name="at_risk" string="At risk" groups="aecore.group_direktur"
+                        domain="[('stage_id.aecore_key', 'not in', ['bast_signed', 'invoiced', 'closed']),
+                                 '|', ('is_overdue', '=', True), ('complaint_ids.state', '=', 'open')]"/>
+                <filter name="finished" string="Finished"
+                        domain="[('stage_id.aecore_key', 'in', ['bast_signed', 'invoiced', 'closed'])]"/>
+                <group>
+                    <filter name="by_stage" string="Status" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="project_view_form_aecore" model="ir.ui.view">
+        <field name="name">project.project.form.aecore</field>
+        <field name="model">project.project</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_material_ready" type="object" string="Start material preparation"
+                            class="btn-primary" groups="aecore.group_marketing,aecore.group_gudang"
+                            invisible="stage_key != 'created'"/>
+                    <button name="action_start" type="object" string="Start work" class="btn-primary"
+                            groups="aecore.group_marketing,aecore.group_gudang" invisible="stage_key != 'material_prep'"/>
+                    <button name="%(aecore.action_quick_update)d" type="action" string="Report progress"
+                            class="btn-primary" groups="aecore.group_teknik" invisible="stage_key != 'in_progress'"
+                            context="{'default_project_id': id, 'default_description': '&lt;p&gt;&lt;br&gt;&lt;/p&gt;'}"/>
+                    <button name="%(aecore.action_bast_wizard)d" type="action" string="Record BAST"
+                            groups="aecore.group_direktur,aecore.group_teknik" invisible="stage_key != 'in_progress'"
+                            context="{'default_project_id': id}"/>
+                    <button name="action_create_invoice" type="object" string="Create invoice" class="btn-primary"
+                            groups="aecore.group_keuangan,aecore.group_direktur" invisible="stage_key != 'bast_signed'"/>
+                    <button name="%(aecore.action_complaint_new)d" type="action" string="Log complaint"
+                            groups="aecore.group_marketing,aecore.group_teknik" invisible="stage_key == 'closed'"
+                            context="{'default_project_id': id}"/>
+                    <field name="stage_id" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="spk_number" readonly="1"/></h1></div>
+                    <div class="alert alert-danger" role="alert" invisible="not is_overdue">
+                        Overdue by <field name="overdue_days" class="oe_inline"/> days
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" string="Client" readonly="1"/>
+                            <field name="name" readonly="1"/>
+                            <field name="service_type" readonly="1"/>
+                            <field name="stage_key" invisible="1"/>
+                            <field name="is_overdue" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="target_days" readonly="1"/>
+                            <field name="start_date"/>
+                            <field name="deadline" invisible="not deadline"/>
+                            <field name="actual_days" invisible="not start_date"/>
+                            <field name="bast_date" string="Finished on" invisible="not bast_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Team" name="team" groups="aecore.group_marketing,aecore.group_gudang,aecore.group_teknik">
+                            <group>
+                                <!-- US-PRJ-2: only the direktur edits the team (Python checks it too) -->
+                                <field name="user_id" string="Supervisor" domain="[('aecore_role', '=', 'teknik')]"
+                                       groups="aecore.group_direktur"/>
+                                <field name="member_ids" widget="many2many_tags" groups="aecore.group_direktur"/>
+                                <field name="user_id" string="Supervisor" readonly="1" groups="!aecore.group_direktur"/>
+                                <field name="member_ids" widget="many2many_tags" readonly="1" groups="!aecore.group_direktur"/>
+                            </group>
+                        </page>
+                        <page string="Materials" name="materials" groups="aecore.group_marketing,aecore.group_gudang,aecore.group_teknik">
+                            <field name="materials_html" nolabel="1"/>
+                        </page>
+                        <page string="Progress reports" name="reports" groups="aecore.group_marketing,aecore.group_teknik">
+                            <field name="update_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="user_id" string="By"/>
+                                    <field name="progress" widget="progressbar"/>
+                                    <field name="description" string="Note"/>
+                                    <field name="photo" widget="image" options="{'size': [0, 60]}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Complaints" name="complaints" groups="aecore.group_marketing,aecore.group_teknik">
+                            <field name="complaint_ids" readonly="1">
+                                <list>
+                                    <field name="create_date" string="Date"/>
+                                    <field name="source"/>
+                                    <field name="description"/>
+                                    <field name="cause"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'open'"
+                                           decoration-success="state == 'resolved'"/>
+                                    <button name="action_resolve" type="object" string="Mark resolved"
+                                            invisible="state != 'open'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="BAST and invoice" name="bast">
+                            <group>
+                                <field name="bast_number"/>
+                                <field name="bast_date"/>
+                                <field name="bast_scan" invisible="not bast_scan"/>
+                                <field name="invoice_info" invisible="not invoice_info"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aecore_projects" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p>Projects are created from a won quotation (SPK).</p></field>
+    </record>
+
+</odoo>

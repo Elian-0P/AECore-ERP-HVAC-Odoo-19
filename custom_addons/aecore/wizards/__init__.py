@@ -1,1 +1,1 @@
-from . import win_wizard
+from . import win_wizard, bast_wizard

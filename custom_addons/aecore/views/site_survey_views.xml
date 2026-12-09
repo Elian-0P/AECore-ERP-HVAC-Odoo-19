@@ -95,11 +95,4 @@
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
-
-    <menuitem id="menu_survey_root" name="Surveys" web_icon="crm,static/description/icon.png"
-              groups="aecore.group_teknik,aecore.group_marketing" sequence="20"/>
-    <menuitem id="menu_my_surveys" parent="menu_survey_root" action="action_my_surveys"
-              groups="aecore.group_teknik" sequence="1"/>
-    <menuitem id="menu_all_surveys" parent="menu_survey_root" action="action_site_survey"
-              groups="aecore.group_marketing" sequence="2"/>
 </odoo>

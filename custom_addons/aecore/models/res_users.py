@@ -20,6 +20,15 @@ ROLE_GROUPS = {
     "keuangan": ["aecore.group_keuangan", "account.group_account_invoice"],
 }
 
+# Where each role lands after login (AS_BUILT §2.2, US-FND-2: everyone starts on their next tasks)
+HOME_ACTION = {
+    "direktur": "aecore.action_aecore_approvals",
+    "marketing": "crm.crm_lead_action_pipeline",
+    "gudang": "aecore.action_aecore_to_issue",
+    "teknik": "aecore.action_aecore_my_projects",
+    "keuangan": "aecore.action_aecore_to_invoice",
+}
+
 
 class ResUsers(models.Model):
     _inherit = "res.users"
@@ -46,4 +55,10 @@ class ResUsers(models.Model):
             groups = self.env.ref("base.group_user")
             for xmlid in ROLE_GROUPS[user.aecore_role]:
                 groups |= self.env.ref(xmlid)
-            user.sudo().write({"group_ids": [Command.set(groups.ids)]})
+            user.sudo().write({"group_ids": [Command.set(groups.ids)],
+                               "action_id": self.env.ref(HOME_ACTION[user.aecore_role]).id})
+
+    @api.model
+    def _aecore_init_home(self):  # called on upgrade, for users created before Phase 6
+        for user in self.with_context(active_test=False).search([("aecore_role", "!=", False)]):
+            user.sudo().action_id = self.env.ref(HOME_ACTION[user.aecore_role]).id

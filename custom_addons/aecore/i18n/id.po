@@ -1,0 +1,1482 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aecore
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261123\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 14:43+0000\n"
+"PO-Revision-Date: 2026-12-09 14:43+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "%(n)s item(s) over plan"
+msgstr "%(n)s barang melebihi rencana"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "%(p)s%% used"
+msgstr "%(p)s%% terpakai"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "A lead is won only through \"Win (SPK)\" on its quotation."
+msgstr "Prospek hanya bisa menang lewat \"Menang (SPK)\" di penawarannya."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "A new lead must start in stage New."
+msgstr "Prospek baru harus mulai di status Baru."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/site_survey.py:0
+msgid "A survey can only be scheduled for a qualified lead."
+msgstr "Survei hanya bisa dijadwalkan untuk prospek yang layak."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "A won lead cannot be marked lost."
+msgstr "Prospek yang sudah menang tidak bisa ditandai kalah."
+
+#. module: aecore
+#: model:ir.ui.menu,name:aecore.menu_aecore_root
+msgid "AECore"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_res_users__aecore_role
+msgid "AECore role"
+msgstr "Peran AECore"
+
+#. module: aecore
+#: model:res.groups,name:aecore.group_direktur
+msgid "AECore: Direktur"
+msgstr ""
+
+#. module: aecore
+#: model:res.groups,name:aecore.group_gudang
+msgid "AECore: Gudang"
+msgstr ""
+
+#. module: aecore
+#: model:res.groups,name:aecore.group_keuangan
+msgid "AECore: Keuangan"
+msgstr ""
+
+#. module: aecore
+#: model:res.groups,name:aecore.group_marketing
+msgid "AECore: Marketing"
+msgstr ""
+
+#. module: aecore
+#: model:res.groups,name:aecore.group_teknik
+msgid "AECore: Teknik"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_needaction
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_needaction
+msgid "Action Needed"
+msgstr "Tindakan Diperlukan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Active"
+msgstr "Aktif"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_active
+#: model:ir.ui.menu,name:aecore.menu_aecore_active
+msgid "Active projects"
+msgstr "Proyek aktif"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Add at least one line first."
+msgstr "Tambahkan minimal satu barang dulu."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Add at least one technician to the team first."
+msgstr "Tambahkan minimal satu teknisi ke tim dulu."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__street
+msgid "Address"
+msgstr "Alamat"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__stage_key
+#: model:ir.model.fields,field_description:aecore.field_crm_stage__aecore_key
+#: model:ir.model.fields,field_description:aecore.field_project_project__stage_key
+#: model:ir.model.fields,field_description:aecore.field_project_project_stage__aecore_key
+msgid "Aecore Key"
+msgstr "Kunci AECore"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__approval_state
+msgid "Approval State"
+msgstr "Status persetujuan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_kanban_approval
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_list_approval
+msgid "Approve"
+msgstr "Setujui"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Approve quotation"
+msgstr "Setujui penawaran"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__sale_order__approval_state__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__approved_at
+msgid "Approved At"
+msgstr "Disetujui pada"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__approved_by
+msgid "Approved By"
+msgstr "Disetujui oleh"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/win_wizard.py:0
+msgid "Assign the project team"
+msgstr "Tentukan tim proyek"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "At risk"
+msgstr "Berisiko"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_attachment_count
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_attachment_count
+msgid "Attachment Count"
+msgstr "Hitungan Lampiran"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "BAST and invoice"
+msgstr "BAST dan tagihan"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/bast_wizard.py:0
+msgid "BAST can only be recorded while the project is in progress."
+msgstr "BAST hanya bisa dicatat saat proyek sedang dikerjakan."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/bast_wizard.py:0
+msgid "BAST date cannot be before the start date."
+msgstr "Tanggal BAST tidak boleh sebelum proyek mulai."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__number
+#: model:ir.model.fields,field_description:aecore.field_project_project__bast_number
+msgid "BAST number"
+msgstr "Nomor BAST"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__bast_scan
+msgid "BAST scan"
+msgstr "Scan BAST"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__bast_date
+msgid "BAST signed on"
+msgstr "BAST ditandatangani pada"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_product_product__below_min
+#: model:ir.model.fields,field_description:aecore.field_product_template__below_min
+#: model_terms:ir.ui.view,arch_db:aecore.product_template_search_aecore
+msgid "Below minimum"
+msgstr "Di bawah minimum"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_below_min
+#: model:ir.ui.menu,name:aecore.menu_aecore_below_min
+#: model:ir.ui.menu,name:aecore.menu_aecore_below_min_dir
+msgid "Below minimum stock"
+msgstr "Barang di bawah stok minimum"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "By"
+msgstr "Oleh"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_crm_stage
+msgid "CRM Stages"
+msgstr "Tahap-Tahap CRM"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.bast_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:aecore.complaint_view_form
+#: model_terms:ir.ui.view,arch_db:aecore.win_wizard_view_form
+msgid "Cancel"
+msgstr "Batal"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid "Cannot return more than the project holds (%(left)s)."
+msgstr "Tidak bisa mengembalikan lebih dari yang ada di proyek (%(left)s)."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__cause
+msgid "Cause"
+msgstr "Penyebab"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "Choose a reason."
+msgstr "Pilih alasannya."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__partner_id
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_complaint__source__client
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_list_aecore
+msgid "Client"
+msgstr "Klien"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__complaint_ids
+#: model_terms:ir.ui.view,arch_db:aecore.complaint_view_form
+msgid "Complaint"
+msgstr "Keluhan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Complaints"
+msgstr "Keluhan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__partner_id
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__contact_date
+msgid "Contact date"
+msgstr "Tanggal kontak"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Create a quotation only after the survey."
+msgstr "Penawaran baru bisa dibuat setelah survei."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Create invoice"
+msgstr "Catat tagihan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__create_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__create_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__create_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__create_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__create_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__create_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_list_approval
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__actual_days
+msgid "Days"
+msgstr "Hari"
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_finished
+msgid ""
+"Days (actual / target) per finished project, for the technicians' bonus "
+"review."
+msgstr ""
+"Hari (aktual / target) per proyek selesai. Data untuk evaluasi bonus "
+"teknisi; perhitungan bonus di luar AECore."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__res_users__aecore_role__direktur
+#: model:ir.ui.menu,name:aecore.menu_aecore_direktur
+msgid "Direktur"
+msgstr ""
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.report_saleorder_document_aecore
+msgid "Disetujui oleh"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_account_move__display_name
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__display_name
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__display_name
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__display_name
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__display_name
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:aecore.field_crm_stage__display_name
+#: model:ir.model.fields,field_description:aecore.field_product_product__display_name
+#: model:ir.model.fields,field_description:aecore.field_product_template__display_name
+#: model:ir.model.fields,field_description:aecore.field_project_project__display_name
+#: model:ir.model.fields,field_description:aecore.field_project_project_stage__display_name
+#: model:ir.model.fields,field_description:aecore.field_project_update__display_name
+#: model:ir.model.fields,field_description:aecore.field_res_users__display_name
+#: model:ir.model.fields,field_description:aecore.field_sale_order__display_name
+#: model:ir.model.fields,field_description:aecore.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:aecore.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:aecore.field_stock_return_picking__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_site_survey__state__done
+#: model_terms:ir.ui.view,arch_db:aecore.site_survey_view_search
+msgid "Done"
+msgstr "Selesai"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Fill in the lost reason first."
+msgstr "Isi alasan kalah dulu."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Finished"
+msgstr "Selesai"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Finished on"
+msgstr "Selesai pada"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_finished
+#: model:ir.ui.menu,name:aecore.menu_aecore_finished
+msgid "Finished projects"
+msgstr "Proyek selesai"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_follower_ids
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_follower_ids
+msgid "Followers"
+msgstr "Follower"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_partner_ids
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Follower (Mitra)"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon font awesome, misalnya fa-tasks"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__res_users__aecore_role__gudang
+msgid "Gudang"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__handled_by
+msgid "Handled By"
+msgstr "Ditangani oleh"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__has_message
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__has_message
+msgid "Has Message"
+msgstr "Memiliki Pesan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_account_move__id
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__id
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__id
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__id
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__id
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__id
+#: model:ir.model.fields,field_description:aecore.field_crm_stage__id
+#: model:ir.model.fields,field_description:aecore.field_product_product__id
+#: model:ir.model.fields,field_description:aecore.field_product_template__id
+#: model:ir.model.fields,field_description:aecore.field_project_project__id
+#: model:ir.model.fields,field_description:aecore.field_project_project_stage__id
+#: model:ir.model.fields,field_description:aecore.field_project_update__id
+#: model:ir.model.fields,field_description:aecore.field_res_users__id
+#: model:ir.model.fields,field_description:aecore.field_sale_order__id
+#: model:ir.model.fields,field_description:aecore.field_sale_order_line__id
+#: model:ir.model.fields,field_description:aecore.field_stock_quant__id
+#: model:ir.model.fields,field_description:aecore.field_stock_return_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menunjukkan sebuah aktivitas pengecualian."
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__message_needaction
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan penanganan dan perhatian Anda."
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__message_has_error
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__message_has_sms_error
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__message_has_error
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mempunyai kesalahan dalam pengiriman."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_win_wizard__service_type__installation
+#: model:ir.model.fields.selection,name:aecore.selection__project_project__service_type__installation
+msgid "Installation"
+msgstr "Instalasi"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_complaint__source__internal
+msgid "Internal"
+msgstr "Internal"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__invoice_info
+msgid "Invoice"
+msgstr "Tagihan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_is_follower
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Follower"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__is_latest
+msgid "Is Latest"
+msgstr "Versi terbaru"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Issued"
+msgstr "Dikeluarkan"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Item"
+msgstr "Barang"
+
+#. module: aecore
+#: model:ir.model.constraint,message:aecore.constraint_product_product_default_code_uniq
+msgid "Item code must be unique."
+msgstr "Kode barang sudah dipakai."
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_account_move
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.report_saleorder_document_aecore
+msgid "Kebutuhan:"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__res_users__aecore_role__keuangan
+msgid "Keuangan"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__write_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__write_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__write_uid
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__write_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__write_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__write_date
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_crm_lead
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__lead_id
+msgid "Lead"
+msgstr "Prospek"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "Lead cannot move from %(old)s to %(new)s."
+msgstr "Prospek tidak bisa pindah dari %(old)s ke %(new)s."
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_leads_by_source
+#: model:ir.ui.menu,name:aecore.menu_aecore_leads_by_source
+msgid "Leads by source"
+msgstr "Prospek per sumber referensi"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_leads_by_status
+#: model:ir.ui.menu,name:aecore.menu_aecore_leads_by_status
+msgid "Leads by status"
+msgstr "Prospek per status"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__partner_id
+#: model:ir.model.fields,help:aecore.field_crm_lead__partner_id
+msgid ""
+"Linked partner (optional). Usually created when converting the lead. You can"
+" find a partner by its Name, TIN, Email or Internal Reference."
+msgstr ""
+"Mitra yang di-link (opsional). Biasanya dibuat saat mengonversi lead. Anda "
+"dapat mencari partner menggunakan Nama, TIN, Email atau Referensi Internal."
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_complaint_new
+#: model_terms:ir.ui.view,arch_db:aecore.complaint_view_form
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Log complaint"
+msgstr "Catat keluhan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__lost_reason
+msgid "Lost Reason"
+msgstr "Alasan kalah"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_win_wizard__service_type__maintenance
+#: model:ir.model.fields.selection,name:aecore.selection__project_project__service_type__maintenance
+msgid "Maintenance"
+msgstr "Perawatan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "Mark as sent"
+msgstr "Tandai terkirim"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Mark resolved"
+msgstr "Tandai selesai"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__res_users__aecore_role__marketing
+msgid "Marketing"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__materials_html
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Materials"
+msgstr "Material"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_to_issue
+#: model:ir.ui.menu,name:aecore.menu_aecore_to_issue
+msgid "Materials to issue"
+msgstr "Material untuk dikeluarkan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_has_error
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_ids
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_product_product__min_stock
+#: model:ir.model.fields,field_description:aecore.field_product_template__min_stock
+msgid "Minimum stock"
+msgstr "Stok minimum"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Tenggat Aktivitas Saya"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_my_surveys
+#: model:ir.ui.menu,name:aecore.menu_my_surveys
+msgid "My Surveys"
+msgstr "Survei saya"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_my_projects
+#: model:ir.ui.menu,name:aecore.menu_aecore_my_projects
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "My projects"
+msgstr "Proyek saya"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "New version"
+msgstr "Buat versi baru"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Kalender Acara Aktivitas Berikutnya"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Tenggat Aktivitas Berikutnya"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipe Aktivitas Berikutnya"
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_to_invoice
+msgid "No project has a signed BAST waiting for an invoice."
+msgstr "Tidak ada proyek dengan BAST yang menunggu ditagih."
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_risky
+msgid "No project is overdue or has an open complaint."
+msgstr "Tidak ada proyek yang terlambat atau berkendala."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/win_wizard.py:0
+msgid "No project was created. Check the HVAC job line."
+msgstr "Proyek tidak terbentuk. Periksa baris pekerjaan HVAC."
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_approvals
+msgid "No quotations are waiting for approval."
+msgstr "Tidak ada penawaran yang menunggu persetujuan."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Not closed"
+msgstr "Belum selesai"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid "Not enough stock of %(item)s in %(loc)s."
+msgstr "Stok %(item)s di %(loc)s tidak cukup."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__sale_order__approval_state__none
+msgid "Not submitted"
+msgstr "Belum diajukan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_update_view_form_quick
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Note"
+msgstr "Catatan"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Nothing to approve."
+msgstr "Tidak ada yang perlu disetujui."
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_to_issue
+msgid "Nothing to issue. Deliveries appear here when a quotation is won."
+msgstr ""
+"Tidak ada material untuk dikeluarkan. Pengeluaran muncul di sini saat "
+"penawaran menang."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_needaction_counter
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Action"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_has_error_counter
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__message_needaction_counter
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Jumlah pesan yang membutuhkan tindakan"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__message_has_error_counter
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/crm.py:0
+msgid "Only a new lead can be disqualified."
+msgstr "Hanya prospek baru yang bisa ditandai tidak layak."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project_update.py:0
+msgid "Only technicians on this project can report on it."
+msgstr "Hanya teknisi di proyek ini yang bisa mengirim laporan."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Only the direktur assigns the team."
+msgstr "Hanya direktur yang menentukan tim."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Only the direktur can approve."
+msgstr "Hanya direktur yang bisa menyetujui."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Only the direktur can send back."
+msgstr "Hanya direktur yang bisa mengembalikan ke draf."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Only the latest approved version can be sent or won."
+msgstr "Penawaran harus disetujui dulu, dan hanya versi terbaru."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Only the latest open quotation can get a new version."
+msgstr "Hanya versi terbaru yang bisa diubah."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Only the latest version can be submitted."
+msgstr "Hanya versi terbaru yang bisa diajukan."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_complaint__state__open
+#: model_terms:ir.ui.view,arch_db:aecore.site_survey_view_search
+msgid "Open"
+msgstr "Terbuka"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__order_id
+msgid "Order"
+msgstr "Pesanan"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_win_wizard__service_type__other
+#: model:ir.model.fields.selection,name:aecore.selection__project_project__service_type__other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__is_overdue
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_kanban_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Overdue"
+msgstr "Terlambat"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_list_aecore
+msgid "Overdue (days)"
+msgstr "Terlambat (hari)"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__overdue_days
+msgid "Overdue Days"
+msgstr "Hari terlambat"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Overdue by"
+msgstr "Terlambat"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Paid"
+msgstr "Lunas"
+
+#. module: aecore
+#: model:product.template,name:aecore.product_hvac_job
+msgid "Pekerjaan HVAC (jasa)"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_update__photo
+msgid "Photo"
+msgstr "Foto"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Planned"
+msgstr "Rencana"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Post the invoice first."
+msgstr "Posting tagihan dulu."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/win_wizard.py:0
+msgid "Prepare material"
+msgstr "Siapkan material"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_product_product__list_price
+#: model:ir.model.fields,help:aecore.field_product_template__list_price
+msgid "Price at which the product is sold to customers."
+msgstr "Harga pada mana produk dijual ke pelanggan."
+
+#. module: aecore
+#: model:ir.model.constraint,message:aecore.constraint_product_template_list_price_positive
+msgid "Price cannot be negative."
+msgstr "Harga tidak boleh negatif."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_win_wizard__service_type__procurement
+#: model:ir.model.fields.selection,name:aecore.selection__project_project__service_type__procurement
+msgid "Procurement"
+msgstr "Pengadaan"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_product_template
+msgid "Product"
+msgstr "Produk"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_product_product
+msgid "Product Variant"
+msgstr "Varian Produk"
+
+#. module: aecore
+#: model:ir.model.constraint,message:aecore.constraint_project_update_progress_range
+msgid "Progress must be 0 to 100."
+msgstr "Progres harus 0 sampai 100."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project_update.py:0
+#: model_terms:ir.ui.view,arch_db:aecore.project_update_view_form_quick
+msgid "Progress report"
+msgstr "Laporan progres"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Progress reports"
+msgstr "Laporan progres"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_project_project
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__project_id
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__project_id
+msgid "Project"
+msgstr "Proyek"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_project_project_stage
+msgid "Project Stage"
+msgstr "Tahap Project"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_project_update
+msgid "Project Update"
+msgstr "Update Project"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Project cannot move from %(old)s to %(new)s."
+msgstr "Proyek tidak bisa pindah dari %(old)s ke %(new)s."
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_aecore_complaint
+msgid "Project complaint"
+msgstr "Keluhan proyek"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_projects
+#: model:ir.ui.menu,name:aecore.menu_aecore_projects
+msgid "Projects"
+msgstr "Proyek"
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_projects
+msgid "Projects are created from a won quotation (SPK)."
+msgstr "Proyek dibuat dari penawaran yang menang (SPK)."
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_risky
+#: model:ir.ui.menu,name:aecore.menu_aecore_risky
+msgid "Projects at risk"
+msgstr "Proyek berisiko"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_stock_quant
+msgid "Quants"
+msgstr "Kuant"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__rating_ids
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__rating_ids
+msgid "Ratings"
+msgstr "Rating"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/bast_wizard.py:0
+#: model:ir.actions.act_window,name:aecore.action_aecore_to_invoice
+#: model:ir.ui.menu,name:aecore.menu_aecore_to_invoice
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Ready to invoice"
+msgstr "Siap ditagih"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_bast_wizard
+#: model:ir.model,name:aecore.model_aecore_bast_wizard
+#: model_terms:ir.ui.view,arch_db:aecore.bast_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Record BAST"
+msgstr "Isi BAST"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Record the BAST before invoicing."
+msgstr "Catat BAST dulu sebelum menagih."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Record the BAST first."
+msgstr "Catat BAST dulu."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_win_wizard__service_type__repair
+#: model:ir.model.fields.selection,name:aecore.selection__project_project__service_type__repair
+msgid "Repair"
+msgstr "Perbaikan"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_quick_update
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Report progress"
+msgstr "Lapor progres"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "Required before cancelling (lost)"
+msgstr "Wajib diisi sebelum ditandai kalah"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_complaint__state__resolved
+msgid "Resolved"
+msgstr "Selesai"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__resolved_at
+msgid "Resolved At"
+msgstr "Selesai pada"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__activity_user_id
+msgid "Responsible User"
+msgstr "Tanggung-jawab"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__result
+msgid "Result"
+msgstr "Hasil"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_stock_return_picking
+msgid "Return Picking"
+msgstr "Retur pengiriman"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__root_id
+msgid "Root"
+msgstr "Versi pertama"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__message_has_sms_error
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Kesalahan Pengiriman SMS`"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_list_aecore
+msgid "SPK"
+msgstr ""
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__spk_number
+#: model:ir.model.fields,field_description:aecore.field_project_project__spk_number
+#: model:ir.model.fields,field_description:aecore.field_sale_order__spk_number
+msgid "SPK / PO number"
+msgstr "Nomor SPK / PO"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_sale_order
+msgid "Sales Order"
+msgstr "Order Penjualan"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Baris Pesanan Penjualan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_product_product__list_price
+#: model:ir.model.fields,field_description:aecore.field_product_template__list_price
+msgid "Sales Price"
+msgstr "Harga Jual"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.bast_wizard_view_form
+msgid "Save BAST"
+msgstr "Simpan BAST"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.win_wizard_view_form
+msgid "Save SPK and create project"
+msgstr "Simpan SPK dan buat proyek"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.win_wizard_view_form
+msgid ""
+"Saving the SPK creates a new project with the material plan from this "
+"quotation."
+msgstr ""
+"Menyimpan SPK membuat proyek baru dengan rencana material dari penawaran "
+"ini."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__scan
+msgid "Scan / photo (optional)"
+msgstr "Scan / foto (opsional)"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__schedule_date
+msgid "Schedule Date"
+msgstr "Tanggal survei"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_schedule_survey
+#: model_terms:ir.ui.view,arch_db:aecore.crm_lead_view_form_aecore
+msgid "Schedule survey"
+msgstr "Jadwalkan survei"
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_site_survey__state__scheduled
+msgid "Scheduled"
+msgstr "Terjadwal"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_kanban_approval
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_list_approval
+msgid "Send back"
+msgstr "Tolak"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "Send back to draft"
+msgstr "Kembalikan ke draf"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_update_view_form_quick
+msgid "Send report"
+msgstr "Kirim laporan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__service_type
+#: model:ir.model.fields,field_description:aecore.field_project_project__service_type
+msgid "Service Type"
+msgstr "Jenis layanan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_bast_wizard__signed_date
+msgid "Signed on"
+msgstr "Ditandatangani pada"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/site_survey.py:0
+#: model:ir.model,name:aecore.model_aecore_site_survey
+msgid "Site survey"
+msgstr "Survei lokasi"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__source
+msgid "Source"
+msgstr "Sumber"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Start material preparation"
+msgstr "Mulai persiapan material"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Start work"
+msgstr "Mulai pekerjaan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__start_date
+msgid "Started on"
+msgstr "Mulai pada"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__state
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__state
+msgid "State"
+msgstr "Status"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_search_aecore
+msgid "Status"
+msgstr "Status"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Batas waktu telah terlewati\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas yang akan datang."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "Submit for approval"
+msgstr "Ajukan persetujuan"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Supervisor"
+msgstr "Pengawas"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_crm_lead__survey_ids
+msgid "Survey"
+msgstr "Survei"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.site_survey_view_form
+msgid "Survey result..."
+msgstr "Hasil survei..."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/site_survey.py:0
+msgid "Survey result: %s"
+msgstr "Hasil survei: %s"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/site_survey.py:0
+msgid "Survey scheduled for %(date)s with %(tech)s."
+msgstr "Survei dijadwalkan %(date)s dengan %(tech)s."
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_site_survey
+#: model:ir.ui.menu,name:aecore.menu_all_surveys
+#: model_terms:ir.ui.view,arch_db:aecore.crm_lead_view_form_aecore
+msgid "Surveys"
+msgstr "Survei"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/win_wizard.py:0
+msgid "Target days must be between 1 and 3650."
+msgstr "Target hari harus antara 1 dan 3650."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__deadline
+msgid "Target finish"
+msgstr "Target selesai"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_win_wizard__target_days
+#: model:ir.model.fields,field_description:aecore.field_project_project__target_days
+msgid "Target hari (kalender)"
+msgstr ""
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "Team"
+msgstr "Tim"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__technician_id
+msgid "Technician"
+msgstr "Teknisi"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_project__member_ids
+msgid "Technicians"
+msgstr "Teknisi"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/site_survey.py:0
+msgid "Technicians can only fill in the survey result."
+msgstr "Teknisi hanya bisa mengisi hasil survei."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__res_users__aecore_role__teknik
+msgid "Teknik"
+msgstr ""
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "The invoice is not paid yet."
+msgstr "Tagihan belum lunas."
+
+#. module: aecore
+#: model:ir.model.fields.selection,name:aecore.selection__aecore_complaint__source__third_party
+msgid "Third party"
+msgstr "Pihak ketiga"
+
+#. module: aecore
+#: model:ir.model.constraint,message:aecore.constraint_project_project_bast_number_uniq
+msgid "This BAST number is already used."
+msgstr "Nomor BAST ini sudah dipakai."
+
+#. module: aecore
+#: model:ir.model.constraint,message:aecore.constraint_sale_order_spk_number_uniq
+msgid "This SPK number is already used."
+msgstr "Nomor SPK ini sudah dipakai."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+msgid "This is an old version and can only be viewed."
+msgstr "Ini versi lama dan hanya bisa dilihat."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "This quotation is locked. Create a new version to change it."
+msgstr "Penawaran ini sudah dikunci. Buat versi baru untuk mengubah."
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_project_update__name
+msgid "Title"
+msgstr "Judul"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis dari aktivitas pengecualian pada rekaman data."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Unpaid"
+msgstr "Belum dibayar"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Use \"Win (SPK)\" to confirm a quotation."
+msgstr "Gunakan \"Menang (SPK)\" untuk mengonfirmasi penawaran."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Use the approval buttons."
+msgstr "Gunakan tombol persetujuan."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Used"
+msgstr "Terpakai"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_res_users
+msgid "User"
+msgstr "Pengguna"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_sale_order__version
+msgid "Version"
+msgstr "Versi"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_aecore_approvals
+#: model:ir.model.fields.selection,name:aecore.selection__sale_order__approval_state__pending
+#: model:ir.ui.menu,name:aecore.menu_aecore_approvals
+msgid "Waiting approval"
+msgstr "Menunggu persetujuan"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__website_message_ids
+#: model:ir.model.fields,field_description:aecore.field_aecore_site_survey__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan situs"
+
+#. module: aecore
+#: model:ir.model.fields,help:aecore.field_aecore_complaint__website_message_ids
+#: model:ir.model.fields,help:aecore.field_aecore_site_survey__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs"
+
+#. module: aecore
+#: model:ir.model.fields,field_description:aecore.field_aecore_complaint__description
+msgid "What happened"
+msgstr "Kejadian"
+
+#. module: aecore
+#: model:ir.actions.act_window,name:aecore.action_win_wizard
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_form_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.win_wizard_view_form
+msgid "Win (SPK)"
+msgstr "Menang (SPK)"
+
+#. module: aecore
+#: model:ir.model,name:aecore.model_aecore_win_wizard
+msgid "Win quotation with SPK"
+msgstr "Menang (SPK diterima)"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Within plan"
+msgstr "Sesuai rencana"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "You are not allowed to do this on this project."
+msgstr "Anda tidak punya akses untuk ini."
+
+#. module: aecore
+#: model_terms:ir.actions.act_window,help:aecore.action_aecore_my_projects
+msgid "You are not on any open project yet."
+msgstr "Anda belum masuk tim proyek mana pun."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project_update.py:0
+msgid "You can only change your own report within 24 hours."
+msgstr "Laporan hanya bisa diubah oleh pembuatnya, dalam 24 jam."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/res_users.py:0
+msgid "You cannot remove your own direktur role."
+msgstr "Anda tidak bisa mencabut peran direktur Anda sendiri."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_kanban_aecore
+msgid "d"
+msgstr "hari"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.project_view_form_aecore
+msgid "days"
+msgstr "hari"
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.report_saleorder_document_aecore
+msgid "pada"
+msgstr ""
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.report_saleorder_document_aecore
+#: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_list_aecore
+msgid "v"
+msgstr ""

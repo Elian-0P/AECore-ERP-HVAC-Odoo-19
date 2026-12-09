@@ -4,3 +4,7 @@ access_survey_teknik,survey teknik,model_aecore_site_survey,aecore.group_teknik,
 access_lead_teknik,lead teknik,crm.model_crm_lead,aecore.group_teknik,1,0,0,0
 access_crm_stage_teknik,crm stage teknik,crm.model_crm_stage,aecore.group_teknik,1,0,0,0
 access_win_wizard_marketing,win wizard marketing,model_aecore_win_wizard,aecore.group_marketing,1,1,1,0
+access_complaint_marketing,complaint marketing,model_aecore_complaint,aecore.group_marketing,1,1,1,0
+access_complaint_teknik,complaint teknik,model_aecore_complaint,aecore.group_teknik,1,1,1,0
+access_bast_wizard_direktur,bast wizard direktur,model_aecore_bast_wizard,aecore.group_direktur,1,1,1,0
+access_bast_wizard_teknik,bast wizard teknik,model_aecore_bast_wizard,aecore.group_teknik,1,1,1,0

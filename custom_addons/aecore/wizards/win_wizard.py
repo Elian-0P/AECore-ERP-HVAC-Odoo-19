@@ -38,4 +38,4 @@ class WinWizard(models.TransientModel):
                 picking.activity_schedule("mail.mail_activity_data_todo", user_id=user.id,
                                           summary=self.env._("Prepare material"))
         return {"type": "ir.actions.act_window", "res_model": "project.project", "res_id": project.id,
-                "view_mode": "form"}
+                "views": [(self.env.ref("aecore.project_view_form_aecore").id, "form")]}

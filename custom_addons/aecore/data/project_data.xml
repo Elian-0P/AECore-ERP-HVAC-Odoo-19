@@ -1,0 +1,11 @@
+<odoo>
+    <!-- project stages; runs on every install and upgrade -->
+    <function model="project.project.stage" name="_aecore_setup"/>
+
+    <!-- same as ticking Project > Settings > "Project Stages": every user may read a project's stage.
+         <function>, not <record>: base.group_user is noupdate, so an upgrade would skip a <record> -->
+    <function model="res.groups" name="write">
+        <value eval="[ref('base.group_user')]"/>
+        <value eval="{'implied_ids': [(4, ref('project.group_project_stages'))]}"/>
+    </function>
+</odoo>

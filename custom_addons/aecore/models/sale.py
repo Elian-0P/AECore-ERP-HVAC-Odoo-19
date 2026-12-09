@@ -125,6 +125,12 @@ class SaleOrder(models.Model):
         self._aecore_require_approved()
         return super().action_confirm()
 
+    def _create_invoices(self, *args, **kwargs):
+        projects = self.env["project.project"].sudo().search([("sale_order_id", "in", self.ids)])
+        if any(p.stage_key != "bast_signed" for p in projects):
+            raise UserError(self.env._("Record the BAST before invoicing."))  # BR-PRJ-9 / AC-PRJ-6
+        return super()._create_invoices(*args, **kwargs)
+
     def _action_cancel(self):
         if any(not order.lost_reason for order in self):
             raise UserError(self.env._("Fill in the lost reason first."))  # US-SAL-6

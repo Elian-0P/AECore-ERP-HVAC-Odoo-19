@@ -1,0 +1,203 @@
+<odoo>
+    <!-- ===== Direktur: quotations waiting for a decision (AS_BUILT §2.2 "Perlu persetujuan") ===== -->
+    <record id="sale_order_view_list_approval" model="ir.ui.view">
+        <field name="name">sale.order.list.approval</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" default_order="date_order asc">
+                <field name="date_order" string="Date" widget="date"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="amount_total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <button name="action_send_back" type="object" string="Send back" icon="fa-undo"/>
+                <button name="action_approve" type="object" string="Approve" icon="fa-check" class="btn-primary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_order_view_kanban_approval" model="ir.ui.view">
+        <field name="name">sale.order.kanban.approval</field>
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban create="0" default_order="date_order asc">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="partner_id" class="fw-bold fs-5"/>
+                        <field name="name"/>
+                        <field name="amount_total" widget="monetary"/>
+                        <footer>
+                            <button name="action_send_back" type="object" string="Send back" class="btn btn-secondary"/>
+                            <button name="action_approve" type="object" string="Approve" class="btn btn-primary"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_aecore_approvals" model="ir.actions.act_window">
+        <field name="name">Waiting approval</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('approval_state', '=', 'pending')]</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('sale_order_view_list_approval')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('sale_order_view_kanban_approval')})]"/>
+        <field name="help" type="html"><p>No quotations are waiting for approval.</p></field>
+    </record>
+
+    <!-- ===== Project lists: same views, different starting filter ===== -->
+    <record id="action_aecore_risky" model="ir.actions.act_window">
+        <field name="name">Projects at risk</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_at_risk': 1}</field>
+        <field name="help" type="html"><p>No project is overdue or has an open complaint.</p></field>
+    </record>
+
+    <record id="action_aecore_active" model="ir.actions.act_window">
+        <field name="name">Active projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+
+    <record id="action_aecore_finished" model="ir.actions.act_window">
+        <field name="name">Finished projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_finished': 1}</field>
+        <field name="help" type="html"><p>Days (actual / target) per finished project, for the technicians' bonus review.</p></field>
+    </record>
+
+    <record id="action_aecore_my_projects" model="ir.actions.act_window">
+        <field name="name">My projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_mine': 1, 'search_default_open': 1}</field>
+        <field name="help" type="html"><p>You are not on any open project yet.</p></field>
+    </record>
+
+    <record id="action_aecore_to_invoice" model="ir.actions.act_window">
+        <field name="name">Ready to invoice</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('project_view_list_aecore')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('project_view_kanban_aecore')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('project_view_form_aecore')})]"/>
+        <field name="search_view_id" ref="project_view_search_aecore"/>
+        <field name="context">{'search_default_to_invoice': 1}</field>
+        <field name="help" type="html"><p>No project has a signed BAST waiting for an invoice.</p></field>
+    </record>
+
+    <!-- ===== Leads: counts per status / per source, lost leads included ===== -->
+    <record id="action_aecore_leads_by_status" model="ir.actions.act_window">
+        <field name="name">Leads by status</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">['|', ('active', '=', True), ('active', '=', False)]</field>
+        <field name="context">{'pivot_row_groupby': ['stage_id'], 'pivot_column_groupby': ['won_status'],
+                               'graph_groupbys': ['stage_id', 'won_status']}</field>
+    </record>
+
+    <record id="action_aecore_leads_by_source" model="ir.actions.act_window">
+        <field name="name">Leads by source</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">['|', ('active', '=', True), ('active', '=', False)]</field>
+        <field name="context">{'pivot_row_groupby': ['source_id'], 'graph_groupbys': ['source_id']}</field>
+    </record>
+
+    <!-- ===== Gudang ===== -->
+    <record id="action_aecore_to_issue" model="ir.actions.act_window">
+        <field name="name">Materials to issue</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('picking_type_code', '=', 'outgoing'), ('state', 'not in', ['done', 'cancel'])]</field>
+        <field name="help" type="html"><p>Nothing to issue. Deliveries appear here when a quotation is won.</p></field>
+    </record>
+
+    <record id="action_aecore_below_min" model="ir.actions.act_window">
+        <field name="name">Below minimum stock</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_below_min': 1}</field>
+    </record>
+
+    <!-- ===== The AECore app. Each role's FIRST visible menu is where the app opens. ===== -->
+    <menuitem id="menu_aecore_root" name="AECore" web_icon="project,static/description/icon.png" sequence="1"
+              groups="aecore.group_marketing,aecore.group_gudang,aecore.group_teknik,aecore.group_keuangan"/>
+
+    <menuitem id="menu_aecore_direktur" name="Direktur" parent="menu_aecore_root" sequence="1"
+              groups="aecore.group_direktur"/>
+    <menuitem id="menu_aecore_approvals" parent="menu_aecore_direktur" action="action_aecore_approvals" sequence="1"/>
+    <menuitem id="menu_aecore_risky" parent="menu_aecore_direktur" action="action_aecore_risky" sequence="2"/>
+    <menuitem id="menu_aecore_active" parent="menu_aecore_direktur" action="action_aecore_active" sequence="3"/>
+    <menuitem id="menu_aecore_finished" parent="menu_aecore_direktur" action="action_aecore_finished" sequence="4"/>
+    <menuitem id="menu_aecore_leads_by_status" parent="menu_aecore_direktur" action="action_aecore_leads_by_status" sequence="5"/>
+    <menuitem id="menu_aecore_leads_by_source" parent="menu_aecore_direktur" action="action_aecore_leads_by_source" sequence="6"/>
+    <menuitem id="menu_aecore_below_min_dir" parent="menu_aecore_direktur" action="action_aecore_below_min" sequence="7"/>
+
+    <menuitem id="menu_aecore_my_projects" parent="menu_aecore_root" action="action_aecore_my_projects" sequence="2"
+              groups="aecore.group_teknik"/>
+    <menuitem id="menu_aecore_to_issue" parent="menu_aecore_root" action="action_aecore_to_issue" sequence="3"
+              groups="aecore.group_gudang"/>
+    <menuitem id="menu_aecore_below_min" parent="menu_aecore_root" action="action_aecore_below_min" sequence="4"
+              groups="aecore.group_gudang"/>
+    <menuitem id="menu_aecore_to_invoice" parent="menu_aecore_root" action="action_aecore_to_invoice" sequence="5"
+              groups="aecore.group_keuangan"/>
+    <menuitem id="menu_aecore_projects" parent="menu_aecore_root" action="action_aecore_projects" sequence="10"/>
+    <menuitem id="menu_my_surveys" parent="menu_aecore_root" action="action_my_surveys" sequence="20"
+              groups="aecore.group_teknik"/>
+    <menuitem id="menu_all_surveys" parent="menu_aecore_root" action="action_site_survey" sequence="21"
+              groups="aecore.group_marketing"/>
+
+    <!-- ===== Hide native apps a role doesn't use (AS_BUILT §2.1: short menus). Upgrading those modules
+         on their own resets this; upgrade aecore afterwards. ===== -->
+    <record id="project.menu_main_pm" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('project.group_project_manager')])]"/>
+    </record>
+    <record id="project_todo.menu_todo_todos" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <record id="spreadsheet_dashboard.spreadsheet_dashboard_menu_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <record id="base.menu_management" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('base.group_system')])]"/>
+    </record>
+    <record id="calendar.mail_menu_calendar" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+    <record id="contacts.menu_contacts" model="ir.ui.menu">
+        <field name="group_ids" eval="[Command.set([ref('sales_team.group_sale_salesman')])]"/>
+    </record>
+
+    <!-- users created before Phase 6 get their home page too -->
+    <function model="res.users" name="_aecore_init_home"/>
+</odoo>

@@ -24,6 +24,9 @@ class CrmStage(models.Model):
     def _aecore_setup(self):
         """Run from data/crm_data.xml on every install/upgrade. Python, not <record>, because Odoo's own
         stages are noupdate (an upgrade would skip them) and the names need EN + ID."""
+        # a database created in Indonesian has English off; Odoo then writes the ID name over the EN one too,
+        # and the EN names below are what the code compares against ("Disqualified")
+        self.env["res.lang"]._activate_lang("en_US")
         has_id = self.env["res.lang"].search_count([("code", "=", "id_ID")])  # writing to an inactive lang crashes
         for seq, (key, xmlid, en, idn) in enumerate(STAGES, 1):
             stage = (self.search([("aecore_key", "=", key)], limit=1)
