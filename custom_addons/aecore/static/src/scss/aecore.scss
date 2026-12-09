@@ -1,0 +1,9 @@
+// NFR-4: buttons at least 44 px tall on phones (Odoo's are about 37 px). Desktop keeps Odoo's sizes.
+@include media-breakpoint-down(md) {
+    .o_form_statusbar .btn,
+    .modal-footer .btn,
+    .o_control_panel .btn,
+    .o_aecore_tap {  // main buttons on AECore kanban cards (approvals)
+        min-height: 44px;
+    }
+}

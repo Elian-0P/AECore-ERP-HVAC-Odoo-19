@@ -29,6 +29,12 @@ class TestFoundation(TransactionCase):
         with self.assertRaises(AccessError):
             self.direktur.with_user(self.marketing).write({"aecore_role": "teknik"})
 
+    def test_nfr_1_no_self_signup(self):
+        self.assertEqual(self.env["ir.config_parameter"].sudo().get_param("auth_signup.invitation_scope"), "b2b")
+
+    def test_no_odoobot_chat_for_staff(self):  # it opens over the phone screen at first login
+        self.assertEqual(self.marketing.odoobot_state, "disabled")
+
     def test_ac_fnd_5_item_code_unique(self):
         self.env["product.product"].create({"name": "A", "default_code": "X-1"})
         with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError):  # Odoo's assertRaises takes no tuple

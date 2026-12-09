@@ -1480,3 +1480,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:aecore.sale_order_view_list_aecore
 msgid "v"
 msgstr ""
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/sale.py:0
+msgid "Quotation %s created."
+msgstr "Penawaran %s dibuat."

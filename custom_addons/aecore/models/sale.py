@@ -48,6 +48,8 @@ class SaleOrder(models.Model):
                 raise AccessError(self.env._("Use the approval buttons."))  # BR-SAL-6
         orders = super().create(vals_list)
         orders.opportunity_id._aecore_move("surveyed", "quoted")  # BR-CRM-4
+        for order in orders.filtered("opportunity_id"):  # AC-CRM-6: the lead's history lists its quotations
+            order.opportunity_id.sudo().message_post(body=self.env._("Quotation %s created.", order.display_name))
         return orders
 
     def write(self, vals):  # BR-SAL-6: approval only through the buttons, which write with sudo
@@ -60,6 +62,10 @@ class SaleOrder(models.Model):
         for order in self.filtered(lambda o: o.state in ("draft", "sent")):
             if order.approval_state != "none" or not order.is_latest:
                 raise UserError(self.env._("This quotation is locked. Create a new version to change it."))
+
+    def _get_order_lines_to_report(self):  # AC-SAL-7: the job line only makes the project; the client doesn't see it
+        job = self.env.ref("aecore.product_hvac_job").product_variant_id
+        return super()._get_order_lines_to_report().filtered(lambda line: line.product_id != job)
 
     def _aecore_require_approved(self):
         for order in self:

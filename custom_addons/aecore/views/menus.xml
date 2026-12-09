@@ -30,8 +30,8 @@
                         <field name="name"/>
                         <field name="amount_total" widget="monetary"/>
                         <footer>
-                            <button name="action_send_back" type="object" string="Send back" class="btn btn-secondary"/>
-                            <button name="action_approve" type="object" string="Approve" class="btn btn-primary"/>
+                            <button name="action_send_back" type="object" string="Send back" class="btn btn-secondary o_aecore_tap"/>
+                            <button name="action_approve" type="object" string="Approve" class="btn btn-primary o_aecore_tap"/>
                         </footer>
                     </t>
                 </templates>

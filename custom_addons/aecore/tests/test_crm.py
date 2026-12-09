@@ -28,6 +28,27 @@ class TestCrm(TransactionCase):
         return self.env["aecore.site.survey"].with_user(self.marketing).create({
             "lead_id": lead.id, "technician_id": (tech or self.teknik).id, "schedule_date": date(2026, 12, 10)})
 
+    def commit(self):  # Odoo writes tracking at commit, and skips records created in the same pending commit
+        self.env.flush_all()
+        self.env.cr.precommit.run()
+
+    def test_ac_crm_6_history(self):
+        lead = self.lead()
+        self.commit()
+        lead.stage_id = self.stage("qualified")
+        self.commit()
+        survey = self.survey(lead)
+        self.commit()
+        survey.with_user(self.teknik).result = "2 unit"
+        self.commit()
+        self.env["sale.order"].with_user(self.marketing).create({"partner_id": self.client.id, "opportunity_id": lead.id})
+        self.commit()
+        stages = lead.message_ids.sudo().tracking_value_ids.filtered(lambda v: v.field_id.name == "stage_id")
+        self.assertEqual(len(stages), 4)  # qualified, survey scheduled, surveyed, quoted; each with who and when
+        history = " ".join(lead.message_ids.mapped("body"))
+        for text in ("Survey scheduled for 10 Dec 2026", "Survey result: 2 unit", "Quotation UBP/Q/"):
+            self.assertIn(text, history)
+
     def test_new_lead_starts_new(self):
         self.assertEqual(self.lead().stage_key, "new")
         with self.assertRaises(UserError):

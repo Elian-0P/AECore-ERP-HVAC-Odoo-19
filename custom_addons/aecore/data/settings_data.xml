@@ -1,0 +1,7 @@
+<odoo>
+    <!-- NFR-1: staff accounts are made by the direktur. Odoo had "free sign up" on, so anyone could make an account. -->
+    <function model="ir.config_parameter" name="set_param" eval="['auth_signup.invitation_scope', 'b2b']"/>
+    <!-- AC-SAL-7: wkhtmltopdf loads the PDF styles from this address. "localhost" can resolve to IPv6 (::1), where
+         Odoo doesn't listen; the PDF then has no header. 8069 is Odoo's port inside its own container. -->
+    <function model="ir.config_parameter" name="set_param" eval="['report.url', 'http://127.0.0.1:8069']"/>
+</odoo>

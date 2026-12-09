@@ -56,9 +56,11 @@ class ResUsers(models.Model):
             for xmlid in ROLE_GROUPS[user.aecore_role]:
                 groups |= self.env.ref(xmlid)
             user.sudo().write({"group_ids": [Command.set(groups.ids)],
-                               "action_id": self.env.ref(HOME_ACTION[user.aecore_role]).id})
+                               "action_id": self.env.ref(HOME_ACTION[user.aecore_role]).id,
+                               "odoobot_state": "disabled"})  # no OdooBot chat over the phone screen at first login
 
     @api.model
     def _aecore_init_home(self):  # called on upgrade, for users created before Phase 6
         for user in self.with_context(active_test=False).search([("aecore_role", "!=", False)]):
-            user.sudo().action_id = self.env.ref(HOME_ACTION[user.aecore_role]).id
+            user.sudo().write({"action_id": self.env.ref(HOME_ACTION[user.aecore_role]).id,
+                               "odoobot_state": "disabled"})

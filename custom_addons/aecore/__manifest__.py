@@ -4,7 +4,7 @@
     "version": "19.0.1.0.0",
     "license": "LGPL-3",
     "depends": ["crm", "sale_crm", "sale_project", "sale_stock", "project", "stock", "account",
-                "contacts", "calendar", "project_todo", "spreadsheet_dashboard"],
+                "contacts", "calendar", "project_todo", "spreadsheet_dashboard", "mail_bot"],
     "data": [
         "security/groups.xml",
         "security/ir.model.access.csv",
@@ -12,6 +12,7 @@
         "data/crm_data.xml",
         "data/sale_data.xml",
         "data/project_data.xml",
+        "data/settings_data.xml",
         "views/res_users_views.xml",
         "views/product_views.xml",
         "views/site_survey_views.xml",
@@ -23,6 +24,7 @@
         "report/sale_report.xml",
         "views/menus.xml",
     ],
+    "assets": {"web.assets_backend": ["aecore/static/src/scss/aecore.scss"]},
     "installable": True,
     "application": True,
 }

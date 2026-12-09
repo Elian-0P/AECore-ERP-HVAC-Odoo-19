@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import format_date
 
 
 class SiteSurvey(models.Model):
@@ -33,8 +34,10 @@ class SiteSurvey(models.Model):
             survey.lead_id._aecore_move("qualified", "survey_scheduled")  # BR-CRM-3
             survey.activity_schedule("mail.mail_activity_data_todo", date_deadline=survey.schedule_date,
                                      user_id=survey.technician_id.id, summary=self.env._("Site survey"))
-            survey.lead_id.message_post(body=self.env._("Survey scheduled for %(date)s with %(tech)s.",
-                                                        date=survey.schedule_date, tech=survey.technician_id.name))
+            survey.lead_id.message_post(body=self.env._(
+                "Survey scheduled for %(date)s with %(tech)s.",
+                date=format_date(self.env, survey.schedule_date, date_format="dd MMM yyyy"),  # NFR-5: 26 Nov 2026
+                tech=survey.technician_id.name))
         return surveys
 
     def write(self, vals):

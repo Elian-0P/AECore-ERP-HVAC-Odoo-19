@@ -1,4 +1,4 @@
-"""AECore demo data (AS_BUILT section 5.4). All people and companies are fictional.
+r"""AECore demo data (AS_BUILT section 5.4). All people and companies are fictional.
 
 Run it once on a FRESH database (see docs/BUILD_GUIDE.md, Phase 7), from PowerShell:
     cmd /c "docker compose run --rm -T odoo odoo shell -d aecore_demo --no-http < scripts\seed.py"
@@ -30,7 +30,11 @@ def ago(days):
 # --- company settings (tutorial Step 3.1) -----------------------------------------------------------------
 company = env.company
 company.write({"name": "PT Unggul Bayu Pratama", "street": "Jl. Raya Bekasi Km 18", "city": "Jakarta Timur",
-               "account_sale_tax_id": False, "account_purchase_tax_id": False})  # prices exclude PPN
+               "account_sale_tax_id": False, "account_purchase_tax_id": False,  # prices exclude PPN
+               # quotation PDF (AS_BUILT section 6.6): no logo, the tagline, and the PPN note as default terms
+               "logo": False, "report_header": "Kontraktor HVAC: instalasi, servis dan pengadaan AC",
+               "invoice_terms": "Harga belum termasuk PPN."})
+env["ir.config_parameter"].set_param("account.use_invoice_terms", True)
 env.ref("base.IDR").rounding = 1.0  # Rp in whole numbers
 env["res.lang"]._activate_lang("en_US")  # language toggle (AC-FND-3)
 
@@ -171,27 +175,41 @@ def stage(key):
     return env["crm.stage"].search([("aecore_key", "=", key)], limit=1)
 
 
+def step():
+    """Close one step, as a real click would. Odoo writes tracking at commit and keeps only the first and last
+    value of a pending commit, so without this a lead's history would skip its stages (AC-CRM-6)."""
+    env.flush_all()
+    env.cr.precommit.run()
+
+
 def new_lead(client, title, days_ago, revenue):
-    return env["crm.lead"].with_user(marketing).create({
+    lead = env["crm.lead"].with_user(marketing).create({
         "name": title, "partner_id": clients[client].id, "contact_date": ago(days_ago), "type": "opportunity",
         "user_id": marketing.id, "source_id": client_source[client].id, "expected_revenue": revenue})
+    step()
+    return lead
 
 
 def surveyed(lead, tech, days_ago, result):
     lead.with_user(marketing).stage_id = stage("qualified")
+    step()
     survey = env["aecore.site.survey"].with_user(marketing).create(
         {"lead_id": lead.id, "technician_id": tech.id, "schedule_date": ago(days_ago)})
+    step()
     if result:
         survey.with_user(tech).result = result
+        step()
     return survey
 
 
 def quotation(lead, lines):
     """lines: [(code, qty)] or [(code, qty, price)]"""
-    return env["sale.order"].with_user(marketing).create({
+    order = env["sale.order"].with_user(marketing).create({
         "partner_id": lead.partner_id.id, "opportunity_id": lead.id,
         "order_line": [Command.create({"product_id": items[line[0]].id, "product_uom_qty": line[1],
                                        **({"price_unit": line[2]} if len(line) > 2 else {})}) for line in lines]})
+    step()
+    return order
 
 
 def approved(order):

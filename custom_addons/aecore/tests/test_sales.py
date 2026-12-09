@@ -70,6 +70,13 @@ class TestSales(TransactionCase):
         self.assertIn(self.job, order.order_line.product_id)
         self.assertEqual(order.approval_state, "pending")
 
+    def test_sal7_pdf(self):
+        order = self.approved_order(self.surveyed_lead())
+        html = self.env["ir.actions.report"]._render_qweb_html("sale.report_saleorder", order.ids)[0].decode()
+        for text in (order.name, " v1", "Kebutuhan:", "AC kantor", "Disetujui oleh"):
+            self.assertIn(text, html)
+        self.assertNotIn(self.job.name, html)  # the job line only makes the project
+
     def test_sal2_locked_after_submit(self):
         order = self.make_order()
         order.action_submit_approval()

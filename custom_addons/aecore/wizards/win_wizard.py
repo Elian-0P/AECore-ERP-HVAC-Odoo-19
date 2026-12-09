@@ -24,7 +24,8 @@ class WinWizard(models.TransientModel):
         project = self.env["project.project"].search([("sale_order_id", "=", order.id)], limit=1)
         if not project:
             raise UserError(self.env._("No project was created. Check the HVAC job line."))
-        project.sudo().write({"target_days": self.target_days, "service_type": self.service_type,
+        project.sudo().write({"name": f"{order.spk_number} · {order.partner_id.name}",  # not "UBP/Q/.. - <job line>"
+                              "target_days": self.target_days, "service_type": self.service_type,
                               "privacy_visibility": "followers"})  # teknik sees only projects they follow
         lead = order.opportunity_id
         if lead.stage_key in ("quoted", "negotiation"):
