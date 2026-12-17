@@ -116,11 +116,23 @@ class TelegramMessage(models.Model):
         partner = self._partner_for_chat(chat_id)
         self = self.with_context(lang=partner.lang or self.env.company.partner_id.lang)
         command, _sep, arg = (message.get("text") or "").strip().partition(" ")
+        command = command.split("@")[0].lower()  # "/status@aecore_ubp_bot" from the command menu
         if command == "/start":
             return self._link_chat(chat_id, arg.strip())
         if not partner:
             return self.env._("This Telegram account is not linked yet. Open the link from AECore to link it.")
-        return self.env._("Hello %s. AECore will send your notifications here.", partner.name)
+        if command == "/status":
+            return self.env["project.project"].with_context(lang=self.env.lang)._aecore_status_text(
+                partner, arg.strip() or None)
+        return self.env._("Hello %s. AECore sends your notifications here. Send /status to see your projects,"
+                          " or /status followed by an SPK number.", partner.name)
+
+    @api.model
+    def queue_to(self, partners, render, record=None):
+        """Queue one message per linked person, written in that person's language. render(env) -> text."""
+        for partner in partners.sudo().filtered("telegram_chat_id"):
+            env = self.with_context(lang=partner.lang or self.env.company.partner_id.lang).env
+            self.queue(partner.telegram_chat_id, render(env), record)
 
     @api.model
     def _link_chat(self, chat_id, token):

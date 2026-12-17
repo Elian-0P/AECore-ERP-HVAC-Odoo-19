@@ -16,4 +16,13 @@
         <field name="interval_number">1</field>
         <field name="interval_type">minutes</field>
     </record>
+
+    <record id="cron_overdue" model="ir.cron">
+        <field name="name">AECore Telegram: overdue projects</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_aecore_overdue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>
