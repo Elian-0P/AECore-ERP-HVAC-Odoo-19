@@ -65,7 +65,7 @@ class TelegramMessage(models.Model):
         for msg in self:
             try:
                 if not token:
-                    raise TelegramError("No bot token")
+                    raise TelegramError(self.env._("No bot token"))
                 self._call("sendMessage", chat_id=msg.chat_id, text=msg.text)
                 msg.write({"state": "sent", "error": False})
             except Exception as e:  # network down, wrong token, chat blocked
@@ -73,3 +73,64 @@ class TelegramMessage(models.Model):
                 msg.write({"tries": tries, "error": str(e)[:250],
                            "state": "failed" if tries >= MAX_TRIES else "queued"})
                 _logger.warning("Telegram send failed for message %s: %s", msg.id, e)
+
+    # --- incoming messages -------------------------------------------------------------------------
+
+    @api.model
+    def _cron_poll(self):
+        """Read new messages with getUpdates. Fill in the bot token in one database only: two databases
+        polling the same bot would each take the other's messages."""
+        if not self._token():
+            return
+        params = self.env["ir.config_parameter"].sudo()
+        offset = int(params.get_param("aecore_telegram.update_offset") or 0)
+        try:
+            updates = self._call("getUpdates", offset=offset, timeout=0, allowed_updates=["message"])
+        except TelegramError as e:
+            _logger.warning("Telegram poll failed: %s", e)
+            return
+        for update in updates or []:
+            # offset first: Telegram drops updates below it, so the same update is never handled twice
+            params.set_param("aecore_telegram.update_offset", update["update_id"] + 1)
+            message = update.get("message") or {}
+            chat = message.get("chat") or {}
+            if chat.get("type") != "private":  # the bot is never used in groups: project data stays 1-to-1
+                continue
+            chat_id = str(chat["id"])
+            try:
+                with self.env.cr.savepoint():
+                    reply = self._handle_message(chat_id, message)
+            except Exception:  # one bad message must not block the ones after it
+                _logger.exception("Telegram update %s not handled", update["update_id"])
+                continue
+            if reply:
+                self.queue(chat_id, reply)._send()
+
+    @api.model
+    def _partner_for_chat(self, chat_id):
+        return self.env["res.partner"].sudo().search([("telegram_chat_id", "=", chat_id)], limit=1)
+
+    @api.model
+    def _handle_message(self, chat_id, message):
+        """Return the reply text, or None. aecore_billing extends this for transfer proofs."""
+        partner = self._partner_for_chat(chat_id)
+        self = self.with_context(lang=partner.lang or self.env.company.partner_id.lang)
+        command, _sep, arg = (message.get("text") or "").strip().partition(" ")
+        if command == "/start":
+            return self._link_chat(chat_id, arg.strip())
+        if not partner:
+            return self.env._("This Telegram account is not linked yet. Open the link from AECore to link it.")
+        return self.env._("Hello %s. AECore will send your notifications here.", partner.name)
+
+    @api.model
+    def _link_chat(self, chat_id, token):
+        if not token:
+            return self.env._("Open the link from AECore to link your account.")
+        Partner = self.env["res.partner"].sudo()
+        partner = Partner.search([("telegram_link_token", "=", token)], limit=1)
+        if not partner:
+            return self.env._("This link is not valid or was already used. Ask AECore for a new link.")
+        # one chat belongs to one person: a phone that linked another account before is moved here
+        Partner.search([("telegram_chat_id", "=", chat_id), ("id", "!=", partner.id)]).telegram_chat_id = False
+        partner.write({"telegram_chat_id": chat_id, "telegram_link_token": False})  # one-time (BR-INT-2)
+        return self.with_context(lang=partner.lang).env._("Linked to AECore as %s.", partner.name)

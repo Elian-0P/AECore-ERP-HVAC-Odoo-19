@@ -6,14 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261123\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 09:57+0000\n"
-"PO-Revision-Date: 2026-12-17 09:57+0000\n"
+"POT-Creation-Date: 2026-12-17 11:46+0000\n"
+"PO-Revision-Date: 2026-12-17 11:46+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: aecore_telegram
+#: model:ir.actions.server,name:aecore_telegram.cron_poll_ir_actions_server
+msgid "AECore Telegram: read incoming messages"
+msgstr "AECore Telegram: baca pesan masuk"
 
 #. module: aecore_telegram
 #: model:ir.actions.server,name:aecore_telegram.cron_send_ir_actions_server
@@ -52,6 +57,16 @@ msgid "Config Settings"
 msgstr "Pengaturan Konfigurasi"
 
 #. module: aecore_telegram
+#: model:ir.model,name:aecore_telegram.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: aecore_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_partner_form_telegram
+msgid "Create Telegram link"
+msgstr "Buat link Telegram"
+
+#. module: aecore_telegram
 #: model:ir.model.fields,field_description:aecore_telegram.field_aecore_telegram_message__create_uid
 msgid "Created by"
 msgstr "Dibuat oleh"
@@ -64,6 +79,8 @@ msgstr "Dibuat pada"
 #. module: aecore_telegram
 #: model:ir.model.fields,field_description:aecore_telegram.field_aecore_telegram_message__display_name
 #: model:ir.model.fields,field_description:aecore_telegram.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__display_name
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
 
@@ -79,8 +96,22 @@ msgid "Failed"
 msgstr "Gagal"
 
 #. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/res_partner.py:0
+msgid "Fill in the bot username in Settings first."
+msgstr "Isi username bot di Pengaturan terlebih dahulu."
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid "Hello %s. AECore will send your notifications here."
+msgstr "Halo %s. AECore akan mengirim notifikasi Anda ke sini."
+
+#. module: aecore_telegram
 #: model:ir.model.fields,field_description:aecore_telegram.field_aecore_telegram_message__id
 #: model:ir.model.fields,field_description:aecore_telegram.field_res_config_settings__id
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__id
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__id
 msgid "ID"
 msgstr "ID"
 
@@ -95,10 +126,39 @@ msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
 
 #. module: aecore_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_users_preferences_telegram
+msgid "Link Telegram"
+msgstr "Hubungkan Telegram"
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid "Linked to AECore as %s."
+msgstr "Terhubung ke AECore sebagai %s."
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid "No bot token"
+msgstr "Token bot belum diisi"
+
+#. module: aecore_telegram
 #. odoo-python
 #: code:addons/aecore_telegram/models/res_config_settings.py:0
 msgid "Not sent: %s"
 msgstr "Tidak terkirim: %s"
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/res_partner.py:0
+msgid "Only direktur and marketing can create Telegram links for contacts."
+msgstr "Hanya direktur dan marketing yang bisa membuat link Telegram untuk kontak."
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid "Open the link from AECore to link your account."
+msgstr "Buka link dari AECore untuk menghubungkan akun Anda."
 
 #. module: aecore_telegram
 #: model:ir.model.fields.selection,name:aecore_telegram.selection__aecore_telegram_message__state__queued
@@ -115,6 +175,13 @@ msgstr "Masuk antrean"
 #: model_terms:ir.ui.view,arch_db:aecore_telegram.res_config_settings_view_form
 msgid "Send test"
 msgstr "Tes kirim"
+
+#. module: aecore_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_partner_form_telegram
+msgid ""
+"Send this link to the contact over WhatsApp. When they press Start in Telegram, they agree to\n"
+"                        receive project and invoice messages. The link works once."
+msgstr "Kirim link ini ke kontak lewat WhatsApp. Saat kontak menekan Start di Telegram, kontak setuju menerima pesan proyek dan tagihan. Link hanya berlaku sekali."
 
 #. module: aecore_telegram
 #: model:ir.model.fields.selection,name:aecore_telegram.selection__aecore_telegram_message__state__sent
@@ -144,15 +211,46 @@ msgid "State"
 msgstr "Status"
 
 #. module: aecore_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_users_preferences_telegram
+msgid "Stop receiving AECore messages on Telegram?"
+msgstr "Berhenti menerima pesan AECore di Telegram?"
+
+#. module: aecore_telegram
 #: model_terms:ir.ui.view,arch_db:aecore_telegram.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_partner_form_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_users_preferences_telegram
 msgid "Telegram"
 msgstr "Telegram"
+
+#. module: aecore_telegram
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__telegram_chat_id
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__telegram_chat_id
+msgid "Telegram Chat"
+msgstr "Chat Telegram"
+
+#. module: aecore_telegram
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__telegram_link_token
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__telegram_link_token
+msgid "Telegram Link Token"
+msgstr "Token link Telegram"
 
 #. module: aecore_telegram
 #: model:ir.actions.act_window,name:aecore_telegram.action_telegram_message
 #: model:ir.ui.menu,name:aecore_telegram.menu_telegram_message
 msgid "Telegram Queue"
 msgstr "Antrean Telegram"
+
+#. module: aecore_telegram
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__telegram_invite_url
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__telegram_invite_url
+msgid "Telegram link"
+msgstr "Link Telegram"
+
+#. module: aecore_telegram
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_partner__telegram_linked
+#: model:ir.model.fields,field_description:aecore_telegram.field_res_users__telegram_linked
+msgid "Telegram linked"
+msgstr "Telegram terhubung"
 
 #. module: aecore_telegram
 #: model:ir.model,name:aecore_telegram.model_aecore_telegram_message
@@ -170,14 +268,51 @@ msgid "Text"
 msgstr "Teks"
 
 #. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid ""
+"This Telegram account is not linked yet. Open the link from AECore to link "
+"it."
+msgstr "Akun Telegram ini belum terhubung. Buka link dari AECore untuk menghubungkannya."
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/telegram_message.py:0
+msgid "This link is not valid or was already used. Ask AECore for a new link."
+msgstr "Link ini tidak berlaku atau sudah dipakai. Minta link baru ke AECore."
+
+#. module: aecore_telegram
 #: model_terms:ir.ui.view,arch_db:aecore_telegram.res_config_settings_view_form
 msgid "Token and username from @BotFather. Never put the token in git."
-msgstr "Token dan username dari @BotFather. Jangan pernah memasukkan token ke git."
+msgstr ""
+"Token dan username dari @BotFather. Jangan pernah memasukkan token ke git."
 
 #. module: aecore_telegram
 #: model:ir.model.fields,field_description:aecore_telegram.field_aecore_telegram_message__tries
 msgid "Tries"
 msgstr "Percobaan"
+
+#. module: aecore_telegram
+#: model_terms:ir.ui.view,arch_db:aecore_telegram.view_users_preferences_telegram
+msgid "Unlink"
+msgstr "Putuskan"
+
+#. module: aecore_telegram
+#: model:ir.model,name:aecore_telegram.model_res_users
+msgid "User"
+msgstr "Pengguna"
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/res_partner.py:0
+msgid "You can only link your own Telegram account."
+msgstr "Anda hanya bisa menghubungkan akun Telegram Anda sendiri."
+
+#. module: aecore_telegram
+#. odoo-python
+#: code:addons/aecore_telegram/models/res_partner.py:0
+msgid "You can only unlink your own Telegram account."
+msgstr "Anda hanya bisa memutuskan akun Telegram Anda sendiri."
 
 #. module: aecore_telegram
 #: model_terms:ir.ui.view,arch_db:aecore_telegram.res_config_settings_view_form

@@ -11,8 +11,8 @@ class ResConfigSettings(models.TransientModel):
     def action_aecore_telegram_test(self):
         self.ensure_one()
         self.set_values()  # the button runs before Save, so store what is on screen first
-        msg = self.env["aecore.telegram.message"].queue(
-            self.aecore_telegram_test_chat_id, _("AECore test: the Telegram connection works."))
+        chat_id = self.aecore_telegram_test_chat_id or self.env.user.partner_id.sudo().telegram_chat_id
+        msg = self.env["aecore.telegram.message"].queue(chat_id, _("AECore test: the Telegram connection works."))
         msg._send()  # only this message, now: the rest of the queue stays with the cron
         if msg.state == "sent":
             kind, text = "success", _("Sent. Check Telegram.")

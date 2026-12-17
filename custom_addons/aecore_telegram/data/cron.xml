@@ -7,4 +7,13 @@
         <field name="interval_number">1</field>
         <field name="interval_type">minutes</field>
     </record>
+
+    <record id="cron_poll" model="ir.cron">
+        <field name="name">AECore Telegram: read incoming messages</field>
+        <field name="model_id" ref="model_aecore_telegram_message"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_poll()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
 </odoo>
