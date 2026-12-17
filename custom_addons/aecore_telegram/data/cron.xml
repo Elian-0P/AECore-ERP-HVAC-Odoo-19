@@ -1,0 +1,10 @@
+<odoo>
+    <record id="cron_send" model="ir.cron">
+        <field name="name">AECore Telegram: send queue</field>
+        <field name="model_id" ref="model_aecore_telegram_message"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+    </record>
+</odoo>

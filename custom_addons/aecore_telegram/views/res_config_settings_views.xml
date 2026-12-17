@@ -1,0 +1,29 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.aecore.telegram</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Telegram" name="aecore_telegram" groups="base.group_system">
+                    <setting string="AECore bot" help="Token and username from @BotFather. Never put the token in git.">
+                        <div class="row mt-2">
+                            <label for="aecore_telegram_bot_token" class="col-lg-4"/>
+                            <field name="aecore_telegram_bot_token" password="True"/>
+                        </div>
+                        <div class="row">
+                            <label for="aecore_telegram_bot_username" class="col-lg-4"/>
+                            <field name="aecore_telegram_bot_username" placeholder="aecore_ubp_bot"/>
+                        </div>
+                        <div class="row">
+                            <label for="aecore_telegram_test_chat_id" class="col-lg-4"/>
+                            <field name="aecore_telegram_test_chat_id"/>
+                        </div>
+                        <button name="action_aecore_telegram_test" type="object" string="Send test"
+                                class="btn-link" icon="fa-paper-plane"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
