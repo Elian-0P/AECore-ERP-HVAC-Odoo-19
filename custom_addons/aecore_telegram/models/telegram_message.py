@@ -1,3 +1,4 @@
+import json
 import logging
 
 import requests
@@ -26,14 +27,16 @@ class TelegramMessage(models.Model):
     error = fields.Char()
     res_model = fields.Char("Source model")  # where the message came from, to trace it in the demo
     res_id = fields.Integer("Source record")
+    reply_markup = fields.Text("Buttons")  # Telegram reply_markup as JSON, e.g. an inline keyboard
 
     @api.model
-    def queue(self, chat_id, text, record=None):
+    def queue(self, chat_id, text, record=None, reply_markup=None):
         """The only way in. Never calls Telegram itself, so saving data never waits on it (BR-INT-1)."""
         if not chat_id:
             return self.browse()
         return self.sudo().create({"chat_id": chat_id, "text": text,
-                                   "res_model": record and record._name, "res_id": record and record.id})
+                                   "res_model": record and record._name, "res_id": record and record.id,
+                                   "reply_markup": reply_markup and json.dumps(reply_markup)})
 
     @api.model
     def _token(self):
@@ -66,7 +69,8 @@ class TelegramMessage(models.Model):
             try:
                 if not token:
                     raise TelegramError(self.env._("No bot token"))
-                self._call("sendMessage", chat_id=msg.chat_id, text=msg.text)
+                extra = {"reply_markup": json.loads(msg.reply_markup)} if msg.reply_markup else {}
+                self._call("sendMessage", chat_id=msg.chat_id, text=msg.text, **extra)
                 msg.write({"state": "sent", "error": False})
             except Exception as e:  # network down, wrong token, chat blocked
                 tries = msg.tries + 1
@@ -85,26 +89,43 @@ class TelegramMessage(models.Model):
         params = self.env["ir.config_parameter"].sudo()
         offset = int(params.get_param("aecore_telegram.update_offset") or 0)
         try:
-            updates = self._call("getUpdates", offset=offset, timeout=0, allowed_updates=["message"])
+            updates = self._call("getUpdates", offset=offset, timeout=0,
+                                 allowed_updates=["message", "callback_query"])
         except TelegramError as e:
             _logger.warning("Telegram poll failed: %s", e)
             return
         for update in updates or []:
             # offset first: Telegram drops updates below it, so the same update is never handled twice
             params.set_param("aecore_telegram.update_offset", update["update_id"] + 1)
-            message = update.get("message") or {}
+            callback = update.get("callback_query")  # a tap on a button under one of the bot's messages
+            message = update.get("message") or (callback or {}).get("message") or {}
             chat = message.get("chat") or {}
             if chat.get("type") != "private":  # the bot is never used in groups: project data stays 1-to-1
                 continue
             chat_id = str(chat["id"])
+            if callback:
+                try:
+                    self._call("answerCallbackQuery", callback_query_id=callback["id"])  # stops the spinner
+                except TelegramError as e:
+                    _logger.warning("Telegram callback not answered: %s", e)
             try:
                 with self.env.cr.savepoint():
-                    reply = self._handle_message(chat_id, message)
+                    if callback:
+                        reply = self._handle_callback(chat_id, callback.get("data") or "")
+                    else:
+                        reply = self._handle_message(chat_id, message)
             except Exception:  # one bad message must not block the ones after it
                 _logger.exception("Telegram update %s not handled", update["update_id"])
                 continue
             if reply:
-                self.queue(chat_id, reply)._send()
+                text, markup = reply if isinstance(reply, tuple) else (reply, None)
+                self.queue(chat_id, text, reply_markup=markup)._send()
+
+    @api.model
+    def _handle_callback(self, chat_id, data):
+        """Return the reply to a button tap: text, (text, reply_markup) or None. aecore_billing extends this.
+        The data comes from the client app, so extensions check it again like any other input."""
+        return None
 
     @api.model
     def _partner_for_chat(self, chat_id):

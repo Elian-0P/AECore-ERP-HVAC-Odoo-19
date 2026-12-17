@@ -402,3 +402,8 @@ msgstr "aecore_ubp_bot"
 msgid "fill in the bot token and test chat ID"
 msgstr "isi token bot dan chat ID tes dulu"
 
+
+#. module: aecore_telegram
+#: model:ir.model.fields,field_description:aecore_telegram.field_aecore_telegram_message__reply_markup
+msgid "Buttons"
+msgstr "Tombol"

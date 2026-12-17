@@ -1,0 +1,181 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* aecore_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261123\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 13:46+0000\n"
+"PO-Revision-Date: 2026-12-17 13:46+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: aecore_billing
+#: model:ir.model,name:aecore_billing.model_mail_activity
+msgid "Activity"
+msgstr "Aktivitas"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid "Check transfer proof"
+msgstr "Cek bukti transfer"
+
+#. module: aecore_billing
+#: model:ir.model.fields,field_description:aecore_billing.field_account_move__display_name
+#: model:ir.model.fields,field_description:aecore_billing.field_aecore_telegram_message__display_name
+#: model:ir.model.fields,field_description:aecore_billing.field_mail_activity__display_name
+#: model:ir.model.fields,field_description:aecore_billing.field_project_project__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: aecore_billing
+#: model:ir.model.fields,field_description:aecore_billing.field_account_move__id
+#: model:ir.model.fields,field_description:aecore_billing.field_aecore_telegram_message__id
+#: model:ir.model.fields,field_description:aecore_billing.field_mail_activity__id
+#: model:ir.model.fields,field_description:aecore_billing.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid ""
+"Invoice %(number)s for project %(project)s\n"
+"Total: %(amount)s\n"
+"Due: %(due)s\n"
+"\n"
+"Please transfer to:\n"
+"%(bank)s\n"
+"Account number: %(account)s\n"
+"Account holder: %(holder)s\n"
+"\n"
+"Invoice PDF: %(url)s\n"
+"\n"
+"After paying, send a photo or PDF of the transfer proof here with %(number)s as the caption."
+msgstr "Tagihan %(number)s untuk proyek %(project)s\nTotal: %(amount)s\nJatuh tempo: %(due)s\n\nSilakan transfer ke:\n%(bank)s\nNomor rekening: %(account)s\nAtas nama: %(holder)s\n\nPDF tagihan: %(url)s\n\nSetelah membayar, kirim foto atau PDF bukti transfer ke sini dengan keterangan (caption) %(number)s."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid ""
+"Invoice %(number)s is paid. Project %(project)s is complete. Thank you."
+msgstr "Tagihan %(number)s sudah lunas. Proyek %(project)s selesai. Terima kasih."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "Invoice %s is already paid."
+msgstr "Tagihan %s sudah lunas."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "Invoice %s was not found. Check the number and send the proof again."
+msgstr "Tagihan %s tidak ditemukan. Periksa nomornya lalu kirim ulang buktinya."
+
+#. module: aecore_billing
+#: model:ir.model,name:aecore_billing.model_account_move
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "Only JPG, PNG or PDF files are accepted."
+msgstr "Hanya file JPG, PNG atau PDF yang diterima."
+
+#. module: aecore_billing
+#: model:ir.model,name:aecore_billing.model_project_project
+msgid "Project"
+msgstr "Proyek"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid ""
+"Proof received for invoice %s. Our finance team will check it; you will get "
+"a message when the payment is recorded."
+msgstr "Bukti untuk tagihan %s sudah diterima. Tim keuangan kami akan mengeceknya; Anda akan mendapat pesan setelah pembayaran dicatat."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid ""
+"Send the proof again with the invoice number as the caption, for example %s."
+msgstr "Kirim ulang bukti dengan nomor tagihan sebagai keterangan (caption), misalnya %s."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid ""
+"Set the recipient bank account, reset to draft and post again to send this "
+"invoice to the client"
+msgstr "Isi rekening penerima, kembalikan ke draf lalu posting ulang agar tagihan ini terkirim ke klien"
+
+#. module: aecore_billing
+#: model:ir.model,name:aecore_billing.model_aecore_telegram_message
+msgid "Telegram message queue"
+msgstr "Antrean pesan Telegram"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "The file could not be downloaded. Please send it again."
+msgstr "File tidak dapat diunduh. Silakan kirim ulang."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "The file is larger than 10 MB. Send a smaller photo or PDF."
+msgstr "File lebih dari 10 MB. Kirim foto atau PDF yang lebih kecil."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid "Transfer proof"
+msgstr "Bukti transfer"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/account_move.py:0
+msgid ""
+"Transfer proof sent by %s over Telegram. Check it against the bank "
+"statement, then record the payment."
+msgstr "Bukti transfer dikirim oleh %s lewat Telegram. Cocokkan dengan mutasi rekening, lalu catat pembayarannya."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "Transfer proofs come from client contacts. Record payments in AECore."
+msgstr "Bukti transfer dikirim oleh kontak klien. Catat pembayaran di AECore."
+
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "Which invoice is this proof for? Tap one:"
+msgstr "Bukti ini untuk tagihan yang mana? Ketuk salah satu:"
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "This choice is no longer active. Send the proof again."
+msgstr "Pilihan ini sudah tidak berlaku. Kirim ulang buktinya."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "This invoice is no longer open. Send the proof again with the invoice number as the caption."
+msgstr "Tagihan ini sudah tidak terbuka. Kirim ulang buktinya dengan nomor tagihan sebagai keterangan (caption)."
+
+#. module: aecore_billing
+#. odoo-python
+#: code:addons/aecore_billing/models/telegram.py:0
+msgid "You have no unpaid invoices, so this proof was not saved."
+msgstr "Tidak ada tagihan yang belum dibayar, jadi bukti ini tidak disimpan."

@@ -11,10 +11,13 @@ class Project(models.Model):
     def write(self, vals):
         old = {p.id: p.stage_id for p in self} if "stage_id" in vals else {}  # read before super() changes it
         res = super().write(vals)
-        for project in self.filtered(lambda p: p.id in old and p.stage_id != old[p.id]):
+        for project in self.filtered(lambda p: p.id in old and p.stage_id != old[p.id] and p._aecore_stage_is_sent()):
             self.env["aecore.telegram.message"].queue_to(
                 project._aecore_pic_partners(), project._aecore_stage_text, project)  # US-INT-3
         return res
+
+    def _aecore_stage_is_sent(self):
+        return True
 
     def _aecore_pic_partners(self):
         """Linked contacts of this project's client company, never staff (BR-INT-3)."""

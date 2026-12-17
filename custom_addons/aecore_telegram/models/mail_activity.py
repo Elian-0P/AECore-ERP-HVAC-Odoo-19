@@ -13,9 +13,13 @@ class MailActivity(models.Model):
     def create(self, vals_list):
         activities = super().create(vals_list)
         Msg = self.env["aecore.telegram.message"]
-        for act in activities.sudo().filtered(lambda a: a.res_model in AECORE_MODELS and a.user_id):
+        for act in activities.sudo().filtered(lambda a: a.res_model in self._aecore_telegram_models() and a.user_id):
             Msg.queue_to(act.user_id.partner_id, act._aecore_telegram_text, self.env[act.res_model].browse(act.res_id))
         return activities
+
+    @api.model
+    def _aecore_telegram_models(self):
+        return AECORE_MODELS
 
     def _aecore_telegram_text(self, env):
         act = self.with_env(env)
