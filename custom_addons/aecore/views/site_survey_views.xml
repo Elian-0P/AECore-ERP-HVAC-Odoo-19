@@ -22,15 +22,16 @@
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <field name="result_only" invisible="1"/>
                     <group>
                         <group>
-                            <field name="lead_id" readonly="id"/>
+                            <field name="lead_id" readonly="id or result_only"/>
                             <field name="partner_id"/>
                             <field name="street"/>
                         </group>
                         <group>
-                            <field name="technician_id" options="{'no_create': True}"/>
-                            <field name="schedule_date"/>
+                            <field name="technician_id" options="{'no_create': True}" readonly="result_only"/>
+                            <field name="schedule_date" readonly="result_only"/>
                         </group>
                     </group>
                     <!-- shown once saved: scheduling first, the technician fills this in later -->

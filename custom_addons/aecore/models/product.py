@@ -4,7 +4,9 @@ from odoo import api, fields, models
 class ProductTemplate(models.Model):
     _inherit = "product.template"
 
-    list_price = fields.Float(tracking=True)  # BR-FND-5: price changes logged in chatter (who/when/old/new)
+    # BR-FND-5: price changes logged in chatter (who/when/old/new). digits: Odoo 19 gives list_price none, so
+    # the log fell back to 2 decimals ("1.600.000,00", DEF-008); whole Rupiah like the other prices (NFR-5)
+    list_price = fields.Float(tracking=True, digits="Product Price")
     min_stock = fields.Float("Minimum stock", tracking=True)  # AC-INV-4
     below_min = fields.Boolean("Below minimum", compute="_compute_below_min", search="_search_below_min")
 

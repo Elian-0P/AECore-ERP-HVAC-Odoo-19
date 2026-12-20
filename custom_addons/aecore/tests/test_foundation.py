@@ -1,3 +1,4 @@
+from lxml import etree
 from psycopg2 import IntegrityError
 
 from odoo.exceptions import AccessError, UserError
@@ -50,3 +51,14 @@ class TestFoundation(TransactionCase):
         self.env.cr.precommit.run()
         change = item.message_ids.tracking_value_ids.filtered(lambda v: v.field_id.name == "list_price")
         self.assertEqual((change.old_value_float, change.new_value_float), (100, 150))
+        # DEF-008: the log is shown with the price precision (0), not Odoo's default 2 decimals
+        self.assertEqual(change._tracking_value_format()[0]["fieldInfo"]["floatPrecision"][1], 0)
+
+    def test_def_008_unit_price_in_rupiah_on_phone(self):
+        for model, view, lines in (("sale.order", "sale.view_order_form", "order_line"),
+                                   ("account.move", "account.view_move_form", "invoice_line_ids")):
+            arch = etree.fromstring(self.env[model].get_view(self.env.ref(view).id)["arch"])
+            for sub in ("list", "kanban", "form"):  # desktop list, phone cards, phone line form
+                price = arch.xpath(f"//field[@name='{lines}']/{sub}//field[@name='price_unit']")
+                self.assertTrue(price, f"{model} {sub}")
+                self.assertEqual(price[0].get("widget"), "monetary", f"{model} {sub}")

@@ -101,6 +101,9 @@ class TestCrm(TransactionCase):
 
     def test_teknik_can_only_write_result(self):
         survey = self.survey(self.lead("qualified"))
+        # DEF-010: the form shows the schedule read-only to the technician, editable to marketing
+        self.assertTrue(survey.with_user(self.teknik).result_only)
+        self.assertFalse(survey.with_user(self.marketing).result_only)
         with self.assertRaises(AccessError):
             survey.with_user(self.teknik).schedule_date = date(2026, 12, 11)
         with self.assertRaises(AccessError):  # and cannot create surveys at all

@@ -8,6 +8,16 @@
             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="attributes">
                 <attribute name="widget">monetary</attribute>
             </xpath>
+            <!-- the phone shows the lines as cards, and a tapped line as this form -->
+            <xpath expr="//field[@name='invoice_line_ids']/kanban//field[@name='price_unit']" position="attributes">
+                <attribute name="widget">monetary</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/form//field[@name='price_unit']" position="attributes">
+                <attribute name="widget">monetary</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/form//field[@name='price_unit']" position="after">
+                <field name="currency_id" invisible="1"/>
+            </xpath>
         </field>
     </record>
 

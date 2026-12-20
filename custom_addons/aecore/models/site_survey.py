@@ -19,6 +19,15 @@ class SiteSurvey(models.Model):
     result = fields.Text(tracking=True)
     state = fields.Selection([("scheduled", "Scheduled"), ("done", "Done")],
                              compute="_compute_state", store=True)
+    result_only = fields.Boolean(compute="_compute_result_only")  # DEF-010: the form locks what write() refuses
+
+    def _is_result_only(self):
+        user = self.env.user
+        return not self.env.su and user.has_group("aecore.group_teknik") and not user.has_group("aecore.group_marketing")
+
+    @api.depends_context("uid")
+    def _compute_result_only(self):
+        self.result_only = self._is_result_only()
 
     @api.depends("result")
     def _compute_state(self):
@@ -41,8 +50,7 @@ class SiteSurvey(models.Model):
         return surveys
 
     def write(self, vals):
-        user = self.env.user
-        if not self.env.su and user.has_group("aecore.group_teknik") and not user.has_group("aecore.group_marketing"):
+        if self._is_result_only():
             if set(vals) - {"result"}:
                 raise AccessError(self.env._("Technicians can only fill in the survey result."))
         res = super().write(vals)
