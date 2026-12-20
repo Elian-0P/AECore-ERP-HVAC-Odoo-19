@@ -101,6 +101,28 @@ class TestProject(AecoreCase):
         self.assertIn(self.keuangan, project.activity_ids.user_id)
         Form(project.with_user(self.keuangan), view=FORM)
 
+    def test_br_prj_1_no_project_by_hand(self):  # DEF-004: not from Odoo's Project app, not by Duplicate
+        project = self.won()
+        with self.assertRaises(UserError):
+            self.env["project.project"].with_user(self.direktur).create({"name": "Proyek tanpa SPK"})
+        with self.assertRaises(UserError):
+            project.with_user(self.direktur).copy()
+
+    def test_bast_not_in_future(self):  # DEF-006
+        project = self.started()
+        with self.assertRaises(UserError):
+            self.env["aecore.bast.wizard"].with_user(self.teknik).create({
+                "project_id": project.id, "number": "BAST-FUTURE",
+                "signed_date": fields.Date.today() + timedelta(days=1)}).action_record()
+        self.assertEqual(project.stage_key, "in_progress")
+
+    def test_spk_name_in_every_language(self):  # DEF-005: the name was saved in the winner's language only
+        self.env["res.lang"]._activate_lang("id_ID")
+        project = self.won()
+        names = {project.with_context(lang=code).name for code in ("en_US", "id_ID")}
+        self.assertEqual(len(names), 1)
+        self.assertTrue(names.pop().startswith("SPK"))
+
     def test_ac_prj_6_no_invoice_before_bast(self):
         project = self.started()
         self.assertFalse(project.invoice_info)  # was the text "account.move()" before the fix
@@ -131,6 +153,8 @@ class TestProject(AecoreCase):
         html = project.with_user(self.teknik).materials_html  # teknik sees quantities, not prices
         self.assertIn("100% used", html)
         self.assertIn("AC Split 2 PK", html)
+        self.assertIn("<th>Difference</th>", html)  # DEF-007: planned - used per item
+        self.assertNotIn("2.0", html)  # quantities as "2", not "2.0"
 
     def test_ac_prj_8_keuangan_sees_no_reports_or_quotation(self):
         project = self.started()

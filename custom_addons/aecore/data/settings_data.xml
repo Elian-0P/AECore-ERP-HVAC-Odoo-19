@@ -4,4 +4,10 @@
     <!-- AC-SAL-7: wkhtmltopdf loads the PDF styles from this address. "localhost" can resolve to IPv6 (::1), where
          Odoo doesn't listen; the PDF then has no header. 8069 is Odoo's port inside its own container. -->
     <function model="ir.config_parameter" name="set_param" eval="['report.url', 'http://127.0.0.1:8069']"/>
+    <!-- NFR-5 / DEF-008: prices are whole Rupiah; Odoo's 2 decimals showed "1.500.000,00" in lists and the
+         price change log. <function>: the precision record is noupdate. -->
+    <function model="decimal.precision" name="write">
+        <value eval="[ref('product.decimal_price')]"/>
+        <value eval="{'digits': 0}"/>
+    </function>
 </odoo>

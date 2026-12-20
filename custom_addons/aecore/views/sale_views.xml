@@ -49,6 +49,10 @@
             <xpath expr="//field[@name='order_line']" position="attributes">
                 <attribute name="readonly">state == 'cancel' or locked or approval_state != 'none' or not is_latest</attribute>
             </xpath>
+            <!-- NFR-5 / DEF-008: unit price in Rp like the other amounts -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="widget">monetary</attribute>
+            </xpath>
         </field>
     </record>
 

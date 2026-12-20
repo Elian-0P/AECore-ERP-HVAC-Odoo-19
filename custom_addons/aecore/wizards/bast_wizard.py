@@ -19,6 +19,8 @@ class BastWizard(models.TransientModel):
             raise UserError(self.env._("BAST can only be recorded while the project is in progress."))
         if self.signed_date < p.start_date:
             raise UserError(self.env._("BAST date cannot be before the start date."))
+        if self.signed_date > fields.Date.context_today(self):  # DEF-006: a BAST is recorded after it is signed
+            raise UserError(self.env._("BAST date cannot be later than today."))
         p.sudo().write({"bast_number": self.number.strip(), "bast_date": self.signed_date, "bast_scan": self.scan})
         p._aecore_set_stage("bast_signed")
         for user in self.env["res.users"].search([("aecore_role", "=", "keuangan")]):

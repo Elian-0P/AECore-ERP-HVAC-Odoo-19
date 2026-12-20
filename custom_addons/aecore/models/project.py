@@ -6,6 +6,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from ..rules import PROJECT_NEXT, SERVICE_TYPES, can_move, overdue_days
+from .stock import fmt_qty
 
 # (key, Odoo's own stage to reuse, EN name, ID name). Order = sequence. Labels from AS_BUILT §6.2.
 STAGES = [
@@ -88,11 +89,15 @@ class Project(models.Model):
             if not lines:
                 p.materials_html = False
                 continue
+            q = lambda n: fmt_qty(self.env, n)  # "3", not "3.0"
             rows = Markup().join(
-                Markup("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>") % (
-                    l.product_id.display_name, l.product_uom_qty,
-                    sum(m.quantity for m in l.move_ids if m.state == "done" and m.location_dest_usage == "customer"),
-                    l.qty_delivered)
+                Markup("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class='%s'>%s</td></tr>") % (
+                    l.product_id.display_name, q(l.product_uom_qty),
+                    q(sum(m.quantity for m in l.move_ids if m.state == "done" and m.location_dest_usage == "customer")),
+                    q(l.qty_delivered),
+                    # difference = planned - used: left over is positive, over plan is negative (red)
+                    "text-danger" if l.qty_delivered > l.product_uom_qty else "",
+                    q(l.product_uom_qty - l.qty_delivered))
                 for l in lines)
             planned = sum(l.product_uom_qty * l.price_unit for l in lines)
             used = sum(l.qty_delivered * l.price_unit for l in lines)
@@ -100,9 +105,24 @@ class Project(models.Model):
             note = _("%(n)s item(s) over plan", n=over) if over else _("Within plan")
             p.materials_html = Markup(
                 "<p><b>%s</b> · %s</p><table class='table table-sm'><tr><th>%s</th><th>%s</th><th>%s</th>"
-                "<th>%s</th></tr>%s</table>") % (
+                "<th>%s</th><th>%s</th></tr>%s</table>") % (
                 _("%(p)s%% used", p=round(used * 100 / planned) if planned else 0), note,
-                _("Item"), _("Planned"), _("Issued"), _("Used"), rows)
+                _("Item"), _("Planned"), _("Issued"), _("Used"), _("Difference"), rows)
+
+    def _aecore_set_name(self, name):
+        # project names are translatable: written once, they exist only in the writer's language (DEF-005)
+        for code, _name in self.env["res.lang"].get_installed():
+            self.with_context(lang=code).name = name
+
+    @api.model
+    def _aecore_sync_names(self):
+        """Upgrade step: projects won before the fix show the quotation name in the other language."""
+        langs = [code for code, _name in self.env["res.lang"].get_installed()]
+        for p in self.with_context(active_test=False).search([("sale_order_id.spk_number", "!=", False)]):
+            names = {p.with_context(lang=code).name for code in langs}
+            right = [n for n in names if n.startswith(p.sale_order_id.spk_number)]
+            if len(names) > 1 and right:
+                p._aecore_set_name(right[0])
 
     def _aecore_invoices(self):
         return self.sudo().sale_order_id.invoice_ids.filtered(
@@ -116,6 +136,13 @@ class Project(models.Model):
                 inv.name, inv.currency_id.format(inv.amount_total), self.env._("Paid") if paid else self.env._("Unpaid")) or False
 
     # --- writes -------------------------------------------------------------
+    @api.model_create_multi
+    def create(self, vals_list):
+        # BR-PRJ-1: a project only comes from Won (SPK); this also closes Odoo's own Project app and Duplicate
+        if not (self.env.su or self.env.context.get("aecore_win")):
+            raise UserError(self.env._("A project is created only through \"Win (SPK)\" on a quotation, not by hand."))
+        return super().create(vals_list)
+
     def write(self, vals):
         if {"member_ids", "user_id"} & set(vals) and not (
                 self.env.su or self.env.user.has_group("aecore.group_direktur")):

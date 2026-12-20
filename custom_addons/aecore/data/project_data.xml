@@ -1,6 +1,8 @@
 <odoo>
     <!-- project stages; runs on every install and upgrade -->
     <function model="project.project.stage" name="_aecore_setup"/>
+    <!-- DEF-005: give older SPK project names the same name in every language -->
+    <function model="project.project" name="_aecore_sync_names"/>
 
     <!-- same as ticking Project > Settings > "Project Stages": every user may read a project's stage.
          <function>, not <record>: base.group_user is noupdate, so an upgrade would skip a <record> -->

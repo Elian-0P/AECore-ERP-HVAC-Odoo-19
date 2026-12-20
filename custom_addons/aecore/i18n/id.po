@@ -1486,3 +1486,60 @@ msgstr ""
 #: code:addons/aecore/models/sale.py:0
 msgid "Quotation %s created."
 msgstr "Penawaran %s dibuat."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid "Write the reason for this stock adjustment first."
+msgstr "Tulis dulu alasan penyesuaian stok ini."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid "Inventory Adjustment"
+msgstr "Penyesuaian Stok"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid ""
+"A finished stock move cannot be changed. Record a return or a stock "
+"adjustment instead."
+msgstr ""
+"Pergerakan stok yang sudah selesai tidak bisa diubah. Catat retur atau "
+"penyesuaian stok."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid ""
+"A project is created only through \"Win (SPK)\" on a quotation, not by hand."
+msgstr ""
+"Proyek hanya dibuat lewat \"Menang (SPK)\" di penawaran, bukan dibuat "
+"manual."
+
+#. module: aecore
+#: model_terms:ir.ui.view,arch_db:aecore.view_stock_quant_tree_inventory_editable_aecore
+msgid "Apply"
+msgstr "Terapkan"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/stock.py:0
+msgid ""
+"Not enough stock of %(item)s in %(loc)s: %(have)s available, %(need)s "
+"requested."
+msgstr ""
+"Stok %(item)s di %(loc)s tidak cukup: tersedia %(have)s, diminta %(need)s."
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/models/project.py:0
+msgid "Difference"
+msgstr "Selisih"
+
+#. module: aecore
+#. odoo-python
+#: code:addons/aecore/wizards/bast_wizard.py:0
+msgid "BAST date cannot be later than today."
+msgstr "Tanggal BAST tidak boleh setelah hari ini."

@@ -68,8 +68,9 @@ class TestStock(TransactionCase):
     def test_ac_inv_2_no_negative_stock(self):
         self.receive(7)
         delivery = self.won_order(8).picking_ids.with_user(self.gudang)
-        with self.assertRaises(ValidationError):
+        with self.assertRaisesRegex(ValidationError, "7 available, 8 requested"):  # DEF-003: says how much
             self.validate(delivery, 8)
+        self.assertEqual(self.ac.qty_available, 7)
 
     def test_return_not_more_than_issued(self):
         self.receive(10)
@@ -88,3 +89,28 @@ class TestStock(TransactionCase):
         item.min_stock = 5
         self.assertNotIn(item, Item.search([("below_min", "=", True)]))
         self.assertIn(item, Item.search([("below_min", "=", False)]))
+
+    def test_adjustment_needs_reason(self):  # DEF-001: every route to an adjustment asks for a reason
+        self.receive(10)
+        quant = self.env["stock.quant"].search([("product_id", "=", self.ac.id), ("location_id", "=", self.wh.lot_stock_id.id)])
+        quant = quant.with_user(self.gudang).with_context(inventory_mode=True)
+        quant.inventory_quantity = 8
+        with self.assertRaises(UserError):
+            quant.action_apply_inventory()  # row "Apply" from the API, no reason
+        with self.assertRaises(UserError):
+            quant.inventory_quantity_auto_apply = 8  # editing on hand directly
+        action = quant.action_aecore_apply_with_reason()  # what the row button now opens
+        self.assertEqual(action["res_model"], "stock.inventory.adjustment.name")
+        wizard = self.env["stock.inventory.adjustment.name"].with_user(self.gudang).with_context(action["context"])
+        wizard.create({"inventory_adjustment_name": "Stock opname: 2 rusak"}).action_apply()
+        self.assertEqual(self.ac.qty_available, 8)
+
+    def test_done_move_is_locked(self):  # DEF-002: the server refuses edits of a finished receipt
+        self.receive(10)
+        move = self.env["stock.move"].search([("product_id", "=", self.ac.id), ("state", "=", "done")])
+        for user in (self.gudang, self.direktur):
+            with self.assertRaises(UserError):
+                move.move_line_ids.with_user(user).quantity = 198
+            with self.assertRaises(UserError):
+                move.with_user(user).quantity = 198
+        self.assertEqual(self.ac.qty_available, 10)

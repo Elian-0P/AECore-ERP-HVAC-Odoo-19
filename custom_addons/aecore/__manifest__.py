@@ -21,6 +21,8 @@
         "views/sale_views.xml",
         "wizards/bast_wizard_views.xml",
         "views/project_views.xml",
+        "views/stock_views.xml",
+        "views/account_views.xml",
         "report/sale_report.xml",
         "views/menus.xml",
     ],
