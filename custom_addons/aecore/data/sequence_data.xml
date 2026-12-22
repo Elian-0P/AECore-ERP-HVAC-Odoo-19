@@ -1,0 +1,22 @@
+<odoo noupdate="1">
+    <!-- SPK and BAST numbers are filled in for the user (SPK/2026/0001, BAST/2026/0001, back to 0001 each year)
+         but can still be overwritten, e.g. with the client's own PO number. no_gap: a refused save gives the number back. -->
+    <record id="seq_spk" model="ir.sequence">
+        <field name="name">AECore SPK / PO</field>
+        <field name="code">aecore.spk</field>
+        <field name="prefix">SPK/%(range_year)s/</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_bast" model="ir.sequence">
+        <field name="name">AECore BAST</field>
+        <field name="code">aecore.bast</field>
+        <field name="prefix">BAST/%(range_year)s/</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="implementation">no_gap</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -2,6 +2,7 @@ from odoo import fields, models
 from odoo.exceptions import UserError
 
 from ..rules import SERVICE_TYPES
+from .numbering import peek, take
 
 
 class WinWizard(models.TransientModel):
@@ -9,7 +10,9 @@ class WinWizard(models.TransientModel):
     _description = "Win quotation with SPK"
 
     order_id = fields.Many2one("sale.order", required=True)
-    spk_number = fields.Char("SPK / PO number", required=True)
+    # filled in with the next number; overwrite it with the client's own SPK / PO number if there is one
+    spk_number = fields.Char("SPK / PO number", required=True, default=lambda self: peek(self.env, "aecore.spk"))
+    suggested = fields.Char(default=lambda self: peek(self.env, "aecore.spk"))
     target_days = fields.Integer("Target hari (kalender)", required=True)  # old label said "working days": wrong
     service_type = fields.Selection(SERVICE_TYPES, default="installation", required=True)
 
@@ -19,7 +22,7 @@ class WinWizard(models.TransientModel):
         if not 0 < self.target_days <= 3650:
             raise UserError(self.env._("Target days must be between 1 and 3650."))
         order = self.order_id
-        order.spk_number = self.spk_number.strip()
+        order.spk_number = take(self.env, "aecore.spk", "sale.order", "spk_number", self.spk_number, self.suggested)
         order.with_context(aecore_win=True).action_confirm()  # creates project + delivery order
         project = self.env["project.project"].search([("sale_order_id", "=", order.id)], limit=1)
         if not project:

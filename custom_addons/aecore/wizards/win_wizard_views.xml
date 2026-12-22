@@ -8,6 +8,7 @@
                 <group>
                     <field name="order_id" readonly="1"/>
                     <field name="spk_number"/>
+                    <field name="suggested" invisible="1"/>
                     <field name="target_days"/>
                     <field name="service_type"/>
                 </group>

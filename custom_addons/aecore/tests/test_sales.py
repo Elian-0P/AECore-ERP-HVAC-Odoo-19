@@ -56,6 +56,37 @@ class TestSales(TransactionCase):
         self.assertTrue(order.name.startswith(f"UBP/Q/{date.today().year}/"), order.name)
         self.assertEqual(order.display_name, f"{order.name} v1")
 
+    def test_spk_number_filled_in_and_increments(self):
+        wizard = lambda: self.env["aecore.win.wizard"].with_user(self.marketing).create(
+            {"order_id": self.approved_order().id, "target_days": 10})
+        first = wizard()
+        shown = first.spk_number
+        self.assertTrue(shown.startswith(f"SPK/{date.today().year}/"), shown)
+        first.action_win()
+        self.assertEqual(first.order_id.spk_number, shown)
+        second = wizard()
+        second.action_win()
+        number = lambda spk: int(spk.rsplit("/", 1)[1])
+        self.assertEqual(number(second.order_id.spk_number), number(shown) + 1)
+
+    def test_spk_number_can_be_overwritten(self):  # e.g. the client's own PO number
+        wizard = self.env["aecore.win.wizard"].with_user(self.marketing).create(
+            {"order_id": self.approved_order().id, "target_days": 10})
+        wizard.spk_number = " PO-RSMT/0099 "
+        wizard.action_win()
+        self.assertEqual(wizard.order_id.spk_number, "PO-RSMT/0099")
+
+    def test_spk_number_skips_one_typed_by_hand(self):
+        wizard = lambda **vals: self.env["aecore.win.wizard"].with_user(self.marketing).create(
+            {"order_id": self.approved_order().id, "target_days": 10, **vals})
+        prefix, n = wizard().spk_number.rsplit("/", 1)
+        wizard(spk_number=f"{prefix}/{int(n) + 1:04d}").action_win()  # the number after next, typed by hand
+        a, b = wizard(), wizard()
+        a.action_win()
+        b.action_win()
+        self.assertEqual(a.order_id.spk_number, f"{prefix}/{n}")
+        self.assertEqual(b.order_id.spk_number, f"{prefix}/{int(n) + 2:04d}")
+
     def test_quotation_only_after_survey(self):
         lead = self.env["crm.lead"].create({"name": "AC baru", "partner_id": self.client.id})
         with self.assertRaises(UserError):

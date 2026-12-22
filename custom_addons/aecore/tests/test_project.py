@@ -116,6 +116,17 @@ class TestProject(AecoreCase):
                 "signed_date": fields.Date.today() + timedelta(days=1)}).action_record()
         self.assertEqual(project.stage_key, "in_progress")
 
+    def test_bast_number_filled_in_and_can_be_overwritten(self):
+        first, second = self.started(), self.started()
+        wizard = self.env["aecore.bast.wizard"].with_user(self.teknik).create({"project_id": first.id})
+        shown = wizard.number
+        self.assertTrue(shown.startswith(f"BAST/{fields.Date.today().year}/"), shown)
+        wizard.action_record()
+        self.assertEqual(first.bast_number, shown)
+        self.env["aecore.bast.wizard"].with_user(self.teknik).create(
+            {"project_id": second.id, "number": "BAST-KLIEN-07"}).action_record()
+        self.assertEqual(second.bast_number, "BAST-KLIEN-07")
+
     def test_spk_name_in_every_language(self):  # DEF-005: the name was saved in the winner's language only
         self.env["res.lang"]._activate_lang("id_ID")
         project = self.won()

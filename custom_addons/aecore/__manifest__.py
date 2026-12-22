@@ -11,6 +11,7 @@
         "security/rules.xml",
         "data/crm_data.xml",
         "data/sale_data.xml",
+        "data/sequence_data.xml",
         "data/project_data.xml",
         "data/settings_data.xml",
         "views/res_users_views.xml",
